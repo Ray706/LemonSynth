@@ -1,0 +1,1196 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:image" content="https://opengraph.githubassets.com/1/users/websim/lemon-synth">
+    <meta property="og:title" content="Lemon Synth">
+    <meta property="og:description" content="A browser-based synthesizer with multiple oscillators and effects">
+    <title data-i18n-key="appTitle">Lemon Synth</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="splash-screen.css">
+    <link rel="stylesheet" href="themes.css">
+    <style>
+        /* Add style for the dynamically added anti-alias control */
+        #anti-alias-control {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        #anti-alias-control label {
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        #anti-alias-control input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #f0c040;
+        }
+
+        /* Style for the combined theme/language selector container */
+        #top-left-controls {
+            display: flex;
+            flex-direction: column; /* Stack label and select */
+            align-items: flex-start; /* Align label to the left */
+        }
+
+        #theme-selector, #language-selector {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 10000; /* Ensure it's above splash screen */
+            background: rgba(255, 255, 255, 0.8);
+            padding: 0px;
+            border-radius: 0px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex; /* Use flexbox */
+            align-items: left; /* Align items vertically */
+        }
+        
+        /* Tuning Modal styles */
+        .tuning-modal-content {
+          max-width: 410px;
+        }
+        #tuning-modal .modal-content {
+          background: #fffbe8;
+          border-radius: 14px;
+          box-shadow: 0 6px 24px rgba(255,215,0,0.18);
+          padding: 30px;
+        }
+        #tuning-modal .modal-close {
+          color: #FFD700;
+        }
+        #tuning-system {
+          padding: 6px 14px;
+          background: #fff;
+          border-radius: 6px;
+          border: 1px solid #FFD700;
+          margin-bottom: 8px;
+          font-size: 14px;
+        }
+        #tuning-cents-section label {
+          margin-bottom: 4px;
+          color: #b17b00;
+          font-weight: 600;
+          font-size: 12px;
+        }
+        #tuning-cents-values label {
+          font-size: 12px;
+        }
+        .tuning-modal-body {
+          margin-top: 8px;
+        }
+
+        /* Oscilloscope Styles */
+        #visualizer-container {
+            width: 90%;
+            height: 80px;
+            margin: 0 auto 15px auto;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+        #oscilloscope {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        body.theme-8bit #visualizer-container, 
+        body.theme-pico8 #visualizer-container,
+        body.theme-dos #visualizer-container {
+            background: #000;
+            border: 2px solid currentColor;
+        }
+        body.theme-dark #visualizer-container {
+            background: #000;
+            border-color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Combined Theme and Language selector container -->
+    <div id="top-left-controls">
+        <select id="theme-selector">
+            <option value="default">Default</option>
+            <option value="neumorphic">Neumorphic</option>
+            <option value="glossy">Glossy Web 2.0</option>
+            <option value="8bit">Green</option>
+            <option value="1bit">1-Bit</option>
+            <option value="aero">Windows Aero</option>
+            <option value="aqua">Mac Aqua</option>
+            <option value="vista">Windows Vista</option>
+            <option value="win95">Windows 95</option>
+            <option value="c64">Commodore 64</option>
+            <option value="dos">DOS</option>
+            <option value="dark">Contemporary Dark</option>
+            <option value="malibu">Malibu Blue</option>
+            <option value="skeuomorphic">Skeuomorphic</option>
+            <option value="glassmorphism">Glassmorphism</option>
+            <option value="pico8">PICO-8</option>
+            <option value="gameboy">Game Boy</option>
+            <option value="famicom">Famicom/NES</option>
+            <option value="one-bit-bw">1-Bit (B&W)</option>
+            <option value="skeuomorphic-wood">Skeuomorphic (Wood)</option>
+            <option value="black-glass">Black Glass</option>
+        </select>
+
+        <!-- Language Selector -->
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="ja">日本語</option>
+            <option value="pt">Português</option>
+            <option value="zh">中文</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ar">العربية</option>
+            <option value="ru">Русский</option>
+            <option value="uk">Українська</option>
+            <option value="he">עברית</option>
+            <option value="tl">Tagalog</option>
+            <option value="ceb">Cebuano</option>
+            <option value="haw">ʻŌlelo Hawaiʻi</option>
+            <option value="cy">Cymraeg</option>
+            <option value="ga">Gaeilge</option>
+            <!-- Add more languages here -->
+        </select>
+    </div>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <h1 id="splash-title">
+            <img src="https://www.yazooy.com/Resources/Images/LemonSynth/logo-a.svg" alt="Lemon" class="lemon-logo">
+            <span data-i18n-key="appTitle">Lemon Synth</span>
+        </h1>
+        <p id="splash-subtitle" data-i18n-key="appSubtitle">A browser-based synthesizer</p>
+        <div id="lemon-image-container">
+            <!-- Image will be generated here -->
+            <div class="loading-spinner"></div>
+        </div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+        <button id="splash-start-button" data-i18n-key="start">Start</button>
+    </div>
+
+    <div id="container">
+        <h1>
+            <img src="https://www.yazooy.com/Resources/Images/LemonSynth/logo-a.svg" alt="Lemon" class="lemon-logo">
+            <span data-i18n-key="appTitle">Lemon Synth</span>
+        </h1>
+
+        <!-- MIDI status will be inserted here by JS -->
+
+        <div class="icons-container">
+            <svg class="icon keyboard-mapping-icon" viewBox="0 0 24 24">
+                <path d="M20,5H4C2.9,5 2,5.9 2,7V17C2,18.1 2.9,19 4,19H20C21.1,19 22,18.1 22,17V7C22,5.9 21.1,5 20,5M20,17H4V7H20V17M11,8H13V10H11V8M8,8H10V10H8V8M5,8H7V10H5V8M8,11H10V13H8V11M5,11H7V13H5V11M11,11H13V13H11V11M14,11H16V13H14V11M17,8H19V10H17V8M17,11H19V13H17V11M8,14H16V16H8V14Z" fill="#333"/>
+            </svg>
+            <!-- Tunings Settings Icon -->
+            <svg class="icon tuning-settings-icon" viewBox="0 0 24 24" style="cursor:pointer;">
+                <circle cx="12" cy="12" r="10" fill="#FFD700"/>
+                <g>
+                    <path d="M12 6v10M9 16h6" stroke="#333" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="12" cy="6" r="1.2" fill="#333"/>
+                </g>
+            </svg>
+            <svg class="icon info-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" fill="#333"/>
+                <circle cx="12" cy="8" r="1.5" fill="#fff"/>
+                <rect x="11" y="11" width="2" height="7" rx="1" fill="#fff"/>
+            </svg>
+        </div>
+
+        <!-- Modal Overlay -->
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <h2 id="modal-title" data-i18n-key="appTitle">Lemon Synth</h2>
+                <div id="modal-body">
+                    <!-- Readme Content will be translated via JS if needed, or kept as English -->
+                    <pre class="readme-content" data-i18n-key="readmeContent">
+# Lemon Synth
+A browser-based synthesizer with multiple oscillators and effects.
+
+## Features
+- Multiple oscillator types (Pulse, Sawtooth, Sine, Triangle, Noise, ByteBeat, FM)
+- FM synthesis with ratio, depth, waveform and feedback controls
+- ByteBeat algorithmic sound generation
+- Customizable ADSR envelope for each oscillator
+- Bit depth reduction (32-bit, 24-bit, 16-bit, 8-bit)
+- Multi-band Equalizer
+- Octave Doubler for richer sounds
+- Multiple effect units:
+  - Delay with feedback
+  - Filter Sweep
+  - Tremolo (with Anti-Aliasing option)
+  - Flanger (with Anti-Aliasing option)
+  - Reverb
+  - Chorus (with Anti-Aliasing option)
+  - Air & Presence
+  - Compressor
+- Keyboard controls and mouse/touch input
+- Anti-Aliasing option for LFO-based effects
+
+## How to Use
+1. Play notes using your mouse/touch or keyboard
+2. Adjust the oscillator settings
+3. Try FM synthesis for bell, electric piano, and brass sounds
+4. Fine-tune the sound with the equalizer
+5. Add effects for more character
+6. Enable Octave Doubler for thicker sounds
+7. Toggle Anti-Aliasing for LFOs (Tremolo, Flange, Chorus) if desired
+
+## Known Bugs
+ 1. When a preset is selected, and another oscillator is added then removed again, the sound does not return to normal, but sounds thin and weak. The user must click a different preset and then click back to the original preset to correct the sound.
+ 2. The Sampler oscillator does not play nice with the other oscillators. It must be used by itself.
+ 3. The info modal sometimes displays further down the page rather than centered on the screen, depending on theme.
+ 4. A few themes have formatting issues I am working through.
+
+If you see any other issues, please contact me by leaving a message!!!!
+
+## Keyboard Controls
+- White keys: Z-X-C-V-B-N-M (lower octave), Q-W-E-R-T-Y-U (upper octave)
+- Black keys: S-D-G-H-J (lower octave), 2-3-5-6-7 (upper octave)
+
+Created with ❤️ by Raymond Dukes, with assistance from Claude Sonnet
+                    </pre>
+                    <!-- Share Content needs translation -->
+                    <div class="share-content" style="display: none;">
+                        <h3 data-i18n-key="shareTitle">Share Lemon Synth</h3>
+                        <p data-i18n-key="shareDescription">Share this WebSim project with your friends!</p>
+                        <div class="social-links">
+                            <a href="#" class="twitter" id="twitter-share">
+                                <svg viewBox="0 0 24 24"><path d="M22.46,6C21.69,6.35 20.86,6.58 20,6.69C20.88,6.16 21.56,5.32 21.88,4.31C21.05,4.81 20.13,5.16 19.16,5.36C18.37,4.5 17.26,4 16,4C13.65,4 11.73,5.92 11.73,8.29C11.73,8.63 11.77,8.96 11.84,9.27C8.28,9.09 5.11,7.38 3,4.79C2.63,5.42 2.42,6.16 2.42,6.94C2.42,8.43 3.17,9.75 4.33,10.5C3.62,10.5 2.96,10.3 2.38,10C2.38,10 2.38,10 2.38,10.03C2.38,12.11 3.86,13.85 5.82,14.24C5.46,14.34 5.08,14.39 4.69,14.39C4.42,14.39 4.15,14.36 3.89,14.31C4.43,16 6,17.26 7.89,17.29C6.43,18.45 4.58,19.13 2.56,19.13C2.22,19.13 1.88,19.11 1.54,19.07C3.44,20.29 5.7,21 8.12,21C16,21 20.33,14.46 20.33,8.79C20.33,8.6 20.33,8.42 20.32,8.23C21.16,7.63 21.88,6.87 22.46,6Z" fill="currentColor"/></svg>
+                            </a>
+                            <a href="#" class="facebook" id="facebook-share">
+                                <svg viewBox="0 0 24 24"><path d="M17,2V2H17V6H15C14.31,6 14,6.81 14,7.5V10H14L17,10V14H14V22H10V14H7V10H10V6A4,4 0 0,1 14,2H17Z" fill="currentColor"/></svg>
+                            </a>
+                            <a href="#" class="reddit" id="reddit-share">
+                                <svg viewBox="0 0 24 24"><path d="M10.75,9C16.56,9 21.78,5.48 21.35,0.65C20.25,-3.58 15.53,-7 9.44,-7C3.35,-7 -1.93,-0.42 0.25,4.15C1.46,6.83 3.05,8.9 5.44,10.25C6.35,10.94 8.32,11 10.75,9Z" fill="currentColor"/></svg>
+                            </a>
+                            <a href="#" class="linkedin" id="linkedin-share">
+                                <svg viewBox="0 0 24 24"><path d="M19,3A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3H19M18.5,18.5V13.2A3.26,3.26 0 0,0 15.24,9.94C14.39,9.94 13.4,10.46 12.92,11.24V10.13H10.13V18.5H12.92V13.57C12.92,12.8 13.54,12.17 14.31,12.17A1.4,1.4 0 0,1 15.71,13.57V18.5H18.5M6.88,8.56A1.68,1.68 0 0,0 8.56,6.88C8.56,5.95 7.81,5.19 6.88,5.19A1.69,1.69 0 0,0 5.19,6.88C5.19,7.81 5.95,8.56 6.88,8.56M8.27,18.5V10.13H5.5V18.5H8.27Z" fill="currentColor"/></svg>
+                            </a>
+                        </div>
+                        <div class="share-url-container">
+                            <input type="text" class="share-url" value="https://websim.ai/@RaymondDukes706/lemon-synth/" readonly>
+                            <button class="copy-button" data-i18n-key="copyUrl">Copy URL</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tuning Modal -->
+        <div class="modal-overlay" id="tuning-modal" style="z-index:10001;">
+            <div class="modal-content tuning-modal-content">
+                <span class="modal-close tuning-modal-close">&times;</span>
+                <h2 id="tuning-modal-title" data-i18n-key="tuningTitle">Tuning System</h2>
+                <div class="tuning-modal-body">
+                    <div>
+                        <label for="tuning-system" data-i18n-key="tuningSystem">Tuning System:</label>
+                        <select id="tuning-system">
+                            <option value="equal" selected data-i18n-key="equalTemperament">Equal Temperament (12EDO)</option>
+                            <option value="just" data-i18n-key="justIntonation">Just Intonation (5-limit)</option>
+                            <option value="pythagorean" data-i18n-key="pythagoreanTuning">Pythagorean</option>
+                            <option value="mean-tone" data-i18n-key="meanTone">Meantone (1/4-comma)</option>
+                            <option value="werkmeister" data-i18n-key="werkmeister">Werkmeister III</option>
+                            <option value="custom" data-i18n-key="customCents">Custom (Cents per Note)</option>
+                        </select>
+                    </div>
+                    <div id="tuning-cents-section" style="margin-top:10px; display:none;">
+                        <label data-i18n-key="tuningCentsAdjust">Cents Adjustments:</label>
+                        <div id="tuning-cents-values" style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px 10px;margin-top:5px;">
+                            <!-- Per note input fields will be generated here -->
+                        </div>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <label>
+                            <input type="checkbox" id="tuning-retune-before-play">
+                            <span data-i18n-key="retuneKeysBeforePlay">Retune all keys before playing notes</span>
+                        </label>
+                    </div>
+                    <div style="margin-top:16px;font-size:13px;color:#666;">
+                        <span data-i18n-key="tuningNoteHelp">When enabled, keys will be adjusted to match the selected tuning system before sound is played.</span>
+                    </div>
+                    <div class="tuning-modal-actions" style="margin-top:20px;">
+                        <button id="tuning-save-btn" class="preset-btn" data-i18n-key="saveTuning">Save</button>
+                        <button id="tuning-cancel-btn" class="preset-btn" data-i18n-key="cancelTuning">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="visualizer-container">
+            <canvas id="oscilloscope"></canvas>
+        </div>
+
+        <div id="keyboard-controls">
+            <div>
+                <label for="octave" data-i18n-key="octave">Octave:</label>
+                <select id="octave">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4" selected>4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                </select>
+            </div>
+            <div>
+                <label for="master-volume" data-i18n-key="volume">Volume:</label>
+                <input id="master-volume" type="range" min="0" max="1" step="0.01" value="0.8">
+            </div>
+             <!-- Anti-alias control - Label needs translation -->
+             <div id="anti-alias-control">
+                 <label for="anti-alias" data-i18n-key="antiAliasLFOs">Anti-Alias LFOs:</label>
+                 <input id="anti-alias" type="checkbox">
+             </div>
+            <div>
+                <label for="preset-select" data-i18n-key="preset">Preset:</label>
+                <select id="preset-select">
+                    <!-- Options will be populated by JS -->
+                </select>
+            </div>
+        </div>
+        <div id="keyboard">
+            <!-- Keys will be generated here -->
+        </div>
+        <div class="keyboard-hints">
+            <p data-i18n-key="keyboardHints"><br>Keyboard: White keys (Z-X-C-V-B-N-M-Q-W-E-R-T-Y-U), Black keys (S-D-G-H-J-2-3-5-6-7)</p>
+            <p class="midi-hint" data-i18n-key="midiHint">Connect a MIDI controller to play with external keyboard or controller</p>
+        </div>
+
+        <div class="preset-management" style="display: flex; gap: 10px; align-items: center;">
+            <button id="save-preset-btn" class="preset-btn" data-i18n-key="savePreset">Save Current as Preset</button>
+            <button id="export-presets-btn" class="preset-btn" data-i18n-key="exportPresets">Export Presets</button>
+            <button id="import-presets-btn" class="preset-btn" data-i18n-key="importPresets">Import Presets</button>
+            <input type="file" id="import-presets-input" accept=".json" style="display:none">
+            <!-- Upload audio button -->
+            <button id="upload-audio-btn" class="preset-btn">Upload Audio</button>
+            <input type="file" id="upload-audio-input" accept="audio/*" style="display:none">
+             <!-- Edit presets button needs translation -->
+            <button id="edit-presets-btn" class="preset-btn" data-i18n-key="editPresets">Edit Presets</button>
+            <span id="note-rec-play-placeholder"></span> <!-- For recorder/player controls -->
+        </div>
+
+        <div class="oscillators-section">
+            <div class="oscillators-header">
+                <h2 data-i18n-key="oscillators">Oscillators</h2>
+                <button id="add-oscillator" data-i18n-key="addOscillator">Add Oscillator</button>
+            </div>
+            <div id="oscillators-container">
+                <!-- Oscillator controls will be generated here, labels need translation via JS -->
+            </div>
+        </div>
+
+        <div id="controls">
+            <div>
+                <label for="sample-rate" data-i18n-key="sampleRate">Sample Rate</label>
+                <select id="sample-rate">
+                    <option value="44100">44100 Hz</option>
+                    <option value="96000">96000 Hz</option>
+                </select>
+            </div>
+            <div>
+              <label for="lpf-cutoff" data-i18n-key="globalLpfCutoff">LPF Cutoff:</label>
+              <input id="lpf-cutoff" type="range" min="0" max="1" step="0.01" value="1">
+            </div>
+            <div>
+              <label for="hpf-cutoff" data-i18n-key="globalHpfCutoff">HPF Cutoff:</label>
+              <input id="hpf-cutoff" type="range" min="0" max="1" step="0.01" value="0">
+            </div>
+        </div>
+
+        <div class="effects-container">
+            <div class="effects-tabs">
+                <!-- Tab names need translation -->
+                <button class="effects-tab active" data-effect="delay" data-i18n-key="delay">Delay</button>
+                <button class="effects-tab" data-effect="sweep" data-i18n-key="sweep">Sweep</button>
+                <button class="effects-tab" data-effect="tremolo" data-i18n-key="tremolo">Tremolo</button>
+                <button class="effects-tab" data-effect="flange" data-i18n-key="flange">Flange</button>
+                <button class="effects-tab" data-effect="reverb" data-i18n-key="reverb">Reverb</button>
+                <button class="effects-tab" data-effect="chorus" data-i18n-key="chorus">Chorus</button>
+                <button class="effects-tab" data-effect="air-presence" data-i18n-key="airPresence">Air & Presence</button>
+                <button class="effects-tab" data-effect="compressor" data-i18n-key="compressor">Compressor</button>
+                <button class="effects-tab" data-effect="doubler" data-i18n-key="doubler">Doubler</button>
+            </div>
+
+            <!-- Effect Content Sections - Titles and Labels need translation -->
+            <!-- Delay Effect -->
+            <div class="effect-content active" id="delay-content">
+                <div class="effect-title">
+                    <h3 data-i18n-key="delayEffectTitle">Delay Effect</h3>
+                    <label>
+                        <input id="delay-on" type="checkbox">
+                        <span data-i18n-key="enableEffect">Enable</span>
+                    </label>
+                </div>
+                <div class="effect-param">
+                    <label for="delay-time" data-i18n-key="delayTime">Time:</label>
+                    <input id="delay-time" type="range" min="0.05" max="1.5" step="0.01" value="0.3">
+                </div>
+                <div class="effect-param">
+                    <label for="delay-feedback" data-i18n-key="delayFeedback">Feedback:</label>
+                    <input id="delay-feedback" type="range" min="0" max="0.9" step="0.01" value="0.4">
+                </div>
+                <div class="effect-param">
+                    <label for="delay-mix" data-i18n-key="delayMix">Mix:</label>
+                    <input id="delay-mix" type="range" min="0" max="1" step="0.01" value="0.5">
+                </div>
+            </div>
+
+            <!-- Sweep Effect -->
+            <div class="effect-content" id="sweep-content">
+                <div class="effect-title">
+                    <h3 data-i18n-key="sweepEffectTitle">Sweep Effect</h3>
+                    <label>
+                        <input id="sweep-on" type="checkbox">
+                        <span data-i18n-key="enableEffect">Enable</span>
+                    </label>
+                </div>
+                <div class="effect-param">
+                    <label for="sweep-start" data-i18n-key="sweepStartHz">Start Hz:</label>
+                    <input id="sweep-start" type="range" min="20" max="2000" step="1" value="500">
+                </div>
+                <div class="effect-param">
+                    <label for="sweep-end" data-i18n-key="sweepEndHz">End Hz:</label>
+                    <input id="sweep-end" type="range" min="20" max="10000" step="1" value="5000">
+                </div>
+                <div class="effect-param">
+                    <label for="sweep-duration" data-i18n-key="sweepDuration">Duration:</label>
+                    <input id="sweep-duration" type="range" min="0.1" max="5" step="0.1" value="2.0">
+                </div>
+                <div class="effect-param">
+                    <label for="sweep-resonance" data-i18n-key="sweepResonance">Resonance:</label>
+                    <input id="sweep-resonance" type="range" min="0" max="20" step="0.1" value="5">
+                </div>
+            </div>
+
+            <!-- Tremolo Effect -->
+            <div class="effect-content" id="tremolo-content">
+                <div class="effect-title">
+                    <h3 data-i18n-key="tremoloEffectTitle">Tremolo Effect</h3>
+                    <label>
+                        <input id="tremolo-on" type="checkbox">
+                        <span data-i18n-key="enableEffect">Enable</span>
+                    </label>
+                </div>
+                <div class="effect-param">
+                    <label for="tremolo-rate" data-i18n-key="tremoloRate">Rate:</label>
+                    <input id="tremolo-rate" type="range" min="0.5" max="20" step="0.1" value="6">
+                </div>
+                <div class="effect-param">
+                    <label for="tremolo-depth" data-i18n-key="tremoloDepth">Depth:</label>
+                    <input id="tremolo-depth" type="range" min="0" max="1" step="0.01" value="0.5">
+                </div>
+                <div class="effect-param">
+                    <label for="tremolo-wave" data-i18n-key="lfoWave">LFO Wave:</label>
+                    <select id="tremolo-wave">
+                        <option value="sine" data-i18n-key="sine">Sine</option>
+                        <option value="square" data-i18n-key="square">Square</option>
+                        <option value="sawtooth" data-i18n-key="sawtooth">Sawtooth</option>
+                        <option value="triangle" data-i18n-key="triangle">Triangle</option>
+                        <option value="pulse" data-i18n-key="pulse">Pulse</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Flange Effect -->
+            <div class="effect-content" id="flange-content">
+                <div class="effect-title">
+                    <h3 data-i18n-key="flangeEffectTitle">Flange Effect</h3>
+                    <label>
+                        <input id="flange-on" type="checkbox">
+                        <span data-i18n-key="enableEffect">Enable</span>
+                    </label>
+                </div>
+                <div class="effect-param">
+                    <label for="flange-delay" data-i18n-key="flangeDelay">Delay:</label>
+                    <input id="flange-delay" type="range" min="0.001" max="0.02" step="0.001" value="0.005">
+                </div>
+                <div class="effect-param">
+                    <label for="flange-feedback" data-i18n-key="flangeFeedback">Feedback:</label>
+                    <input id="flange-feedback" type="range" min="0" max="0.9" step="0.01" value="0.6">
+                </div>
+                <div class="effect-param">
+                    <label for="flange-rate" data-i18n-key="flangeRate">Rate:</label>
+                    <input id="flange-rate" type="range" min="0.05" max="5" step="0.01" value="0.2">
+                </div>
+                <div class="effect-param">
+                    <label for="flange-depth" data-i18n-key="flangeDepth">Depth:</label>
+                    <input id="flange-depth" type="range" min="0.0001" max="0.01" step="0.0001" value="0.002">
+                </div>
+                <div class="effect-param">
+                    <label for="flange-wave" data-i18n-key="lfoWave">LFO Wave:</label>
+                    <select id="flange-wave">
+                        <option value="sine" data-i18n-key="sine">Sine</option>
+                        <option value="square" data-i18n-key="square">Square</option>
+                        <option value="sawtooth" data-i18n-key="sawtooth">Sawtooth</option>
+                        <option value="triangle" data-i18n-key="triangle">Triangle</option>
+                        <option value="pulse" data-i18n-key="pulse">Pulse</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Reverb Effect -->
+            <div class="effect-content" id="reverb-content">
+                <div class="effect-title">
+                    <h3 data-i18n-key="reverbEffectTitle">Reverb Effect</h3>
+                    <label>
+                        <input id="reverb-on" type="checkbox">
+                        <span data-i18n-key="enableEffect">Enable</span>
+                    </label>
+                </div>
+                <div class="effect-param">
+                    <label for="reverb-mix" data-i18n-key="reverbMix">Mix:</label>
+                    <input id="reverb-mix" type="range" min="0" max="0.8" step="0.01" value="0.2">
+                </div>
+                <div class="effect-param">
+                    <label for="reverb-decay" data-i18n-key="reverbDecay">Decay:</label>
+                    <input id="reverb-decay" type="range" min="0.5" max="5" step="0.1" value="2">
+                </div>
+            </div>
+
+            <!-- Chorus Effect -->
+            <div class="effect-content" id="chorus-content">
+                <div class="effect-title">
+                    <h3 data-i18n-key="chorusEffectTitle">Chorus Effect</h3>
+                    <label>
+                        <input id="chorus-on" type="checkbox">
+                        <span data-i18n-key="enableEffect">Enable</span>
+                    </label>
+                </div>
+                <div class="effect-param">
+                    <label for="chorus-rate1" data-i18n-key="chorusRate1">Rate 1:</label>
+                    <input id="chorus-rate1" type="range" min="0.1" max="2" step="0.01" value="0.5">
+                </div>
+                <div class="effect-param">
+                    <label for="chorus-rate2" data-i18n-key="chorusRate2">Rate 2:</label>
+                    <input id="chorus-rate2" type="range" min="0.1" max="2" step="0.01" value="0.7">
+                </div>
+                <div class="effect-param">
+                    <label for="chorus-depth" data-i18n-key="chorusDepth">Depth:</label>
+                    <input id="chorus-depth" type="range" min="0.001" max="0.01" step="0.001" value="0.005">
+                </div>
+                <div class="effect-param">
+                    <label for="chorus-mix" data-i18n-key="chorusMix">Mix:</label>
+                    <input id="chorus-mix" type="range" min="0" max="1" step="0.01" value="0.5">
+                </div>
+                <div class="effect-param">
+                    <label for="chorus-wave" data-i18n-key="lfoWave">LFO Wave:</label>
+                    <select id="chorus-wave">
+                        <option value="sine" data-i18n-key="sine">Sine</option>
+                        <option value="square" data-i18n-key="square">Square</option>
+                        <option value="sawtooth" data-i18n-key="sawtooth">Sawtooth</option>
+                        <option value="triangle" data-i18n-key="triangle">Triangle</option>
+                        <option value="pulse" data-i18n-key="pulse">Pulse</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Air and Presence Effect -->
+            <div class="effect-content" id="air-presence-content">
+                <div class="effect-title">
+                    <h3 data-i18n-key="airPresenceEffectTitle">Air & Presence</h3>
+                    <label>
+                        <input id="air-presence-on" type="checkbox">
+                        <span data-i18n-key="enableEffect">Enable</span>
+                    </label>
+                </div>
+                <div class="effect-param">
+                    <label for="air-amount" data-i18n-key="airAmount">Air:</label>
+                    <input id="air-amount" type="range" min="0" max="20" step="0.1" value="5">
+                </div>
+                <div class="effect-param">
+                    <label for="presence-amount" data-i18n-key="presenceAmount">Presence:</label>
+                    <input id="presence-amount" type="range" min="0" max="20" step="0.1" value="3">
+                </div>
+                <div class="effect-param">
+                    <label for="air-frequency" data-i18n-key="airFreq">Air Freq:</label>
+                    <input id="air-frequency" type="range" min="5000" max="20000" step="100" value="10000">
+                </div>
+                <div class="effect-param">
+                    <label for="presence-frequency" data-i18n-key="presenceFreq">Presence Freq:</label>
+                    <input id="presence-frequency" type="range" min="1000" max="8000" step="100" value="3000">
+                </div>
+                <div class="effect-param">
+                    <label for="air-q" data-i18n-key="airQ">Air Q:</label>
+                    <input id="air-q" type="range" min="0.1" max="5" step="0.1" value="1">
+                </div>
+            </div>
+        </div>
+
+        <div class="eq-container">
+            <label data-i18n-key="equalizer">Equalizer</label>
+            <div id="eq"></div>
+        </div>
+        
+        <div id="octave-doubler-container-placeholder"></div>
+        <div class="note-history-container">
+            <div class="note-history-header">
+                <h3 data-i18n-key="noteHistory">Note History</h3>
+                <div class="note-history-controls">
+                    <button id="clear-history-btn" data-i18n-key="clearHistory">Clear</button>
+                    <button id="copy-history-btn" data-i18n-key="copyHistory">Copy</button>
+                </div>
+            </div>
+            <textarea id="note-history" readonly></textarea>
+        </div>
+    </div>
+
+    <div id="keyboard-mapping-modal" class="modal-overlay">
+        <div class="modal-content keyboard-mapping-content">
+            <span id="keyboard-mapping-close" class="modal-close">&times;</span>
+            <h2 data-i18n-key="keyboardMapping">Keyboard Mapping Configuration</h2>
+            
+            <div class="keyboard-mapping-instructions">
+                <p data-i18n-key="keyboardMappingInstructions">Click on a key in the grid and press a key on your keyboard to remap it.</p>
+                <p data-i18n-key="keyboardMappingInstructions2">The colored keys correspond to notes on the virtual keyboard.</p>
+            </div>
+            
+            <div class="keyboard-mapping-grid">
+                <!-- Grid will be populated by JavaScript -->
+            </div>
+            
+            <div class="keyboard-mapping-controls">
+                <button id="reset-mappings" class="mapping-btn" data-i18n-key="resetMappings">Reset to Defaults</button>
+                <button id="save-mappings" class="mapping-btn" data-i18n-key="saveMappings">Save Changes</button>
+            </div>
+            
+            <div id="mapping-status" class="mapping-status"></div>
+        </div>
+    </div>
+
+    <script type="module">
+      import { updateOscillatorUI } from './oscillator-ui.js';
+
+      // Expose updateOscillatorUI globally so that it can be used on window (for presets, etc.)
+      window.updateOscillatorUI = updateOscillatorUI;
+    </script>
+    <script type="module" src="i18n-data.js"></script>
+    <script type="module" src="main.js"></script>
+    <script src="splash-screen.js"></script>
+    <script src="keyboard-mapping.js"></script>
+    <script>
+        // Define global variables for keyboard mapping
+        window.keyMap = {};
+        window.activeKeys = {};
+
+        // --- PATCH BEGIN ---
+        // PATCH: Use only mathematically correct 12-TET table for equal temperament, and true just/pythagorean, for correct pitch mapping
+        window.lemonSynthRetuneAllKeys = function() {
+            if (typeof window.lemonSynthGetTuning !== 'function') return;
+            const tuning = window.lemonSynthGetTuning();
+            if (!tuning || !tuning.retuneBeforePlay) return;
+
+            const keyboardElement = document.getElementById('keyboard');
+            if (!keyboardElement) return;
+            const keyElements = keyboardElement.querySelectorAll('.key');
+            const notesArr = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+            // Correct 12-TET: C, C#, D, ... B: 0, 100, ..., 1100 (per octave)
+            // Compute key frequencies with *mathematically correct* intervals for each tuning:
+
+            // 12-TET correct formula: each note = root * 2^(n/12), n in 0..11
+            const equalCents = [0,100,200,300,400,500,600,700,800,900,1000,1100];
+            // Just Intonation (5-limit, relative to C, for major scale):
+            const justCents = [0, 112,204,316,386,498,590,702,814,884,996,1088]; // Simple 5-limit JI approximations
+            // Pythagorean tuning (relative to C), via stacking pure fifths:
+            const pythCents = [0,90,204,294,386,498,588,702,792,884,996,1088];
+            // Meantone (1/4-comma), C as reference
+            const meanCents = [0,76,193,310,386,503,579,697,773,890,1007,1083];
+            // Werkmeister III
+            const werkCents = [0, 90, 192, 294, 390, 498, 590, 702, 792, 888, 996, 1088]; // Slightly temperamental
+
+            let centsTable;
+            switch (tuning.system) {
+                case 'equal':
+                    centsTable = equalCents;
+                    break;
+                case 'just':
+                    centsTable = justCents;
+                    break;
+                case 'pythagorean':
+                    centsTable = pythCents;
+                    break;
+                case 'mean-tone':
+                    centsTable = meanCents;
+                    break;
+                case 'werkmeister':
+                    centsTable = werkCents;
+                    break;
+                default:
+                    centsTable = tuning.centsTable || equalCents;
+            }
+
+            keyElements.forEach(key => {
+                const note = key.dataset.note;
+                const parts = /^([A-G]#?)(\d)$/.exec(note);
+                if (!parts) return;
+                const [, noteName, octaveStr] = parts;
+                const octave = parseInt(octaveStr, 10);
+                const noteIndex = notesArr.indexOf(noteName);
+
+                // Find cents for this note (0 for C, 100 for C#, etc.)
+                let applyCents = centsTable[noteIndex] ?? 0;
+
+                // Custom: 
+                if (tuning.system === 'custom' && Array.isArray(tuning.centsTable)) {
+                    applyCents = tuning.centsTable[noteIndex] || 0;
+                }
+
+                // For reference, always use C4 = MIDI 60 = 261.625565 Hz as the base
+                // MIDI = (octave + 1) * 12 + noteIndex
+                const midiNumber = (octave + 1) * 12 + noteIndex;
+
+                // For *equal temperament*, we must use the mathematical formula:
+                // freq = 440 * 2^((midiNumber-69)/12)
+                // For other systems, start from the cents offset per note in the current tuning, per octave
+
+                // Base frequency for this note (in 12-TET) - always use the mathematically correct formula
+                let baseFreq = 440 * Math.pow(2, (midiNumber - 69) / 12);
+
+                // For *equal temperament*, the cents offset is always 100 * noteIndex, and the above already gives correct values
+                // For the other systems, apply cents deviation within the octave vs equal temperament
+                let adjustedFreq;
+
+                if (tuning.system === 'equal') {
+                    // Use mathematically correct formula; no deviation needed
+                    adjustedFreq = baseFreq;
+                } else {
+                    // Adjust for cents difference compared to equal spacing in the octave
+                    // The centsTable gives the offset from C (since all tables are per-octave, from C)
+                    // Thus: C4 = 261.625..., C#4 (pythagorean) = C4 * 2^(cents/1200)
+                    // For each note, use: Freq = C_freq * 2^(N/12) * 2^(cents_offset/1200)
+                    // But since baseFreq is computed from the mathematical 12TET already,
+                    // we can alternatively use cents relative to mathematical note:
+                    // AdjustedFreq = baseFreq * 2^((applyCents - noteIndex*100)/1200)
+                    adjustedFreq = baseFreq * Math.pow(2, (applyCents - noteIndex * 100) / 1200);
+                }
+
+                key.dataset.adjustedFreq = adjustedFreq;
+            });
+        };
+        // --- PATCH END ---
+        
+        // Tab switching functionality
+        document.addEventListener('click', function(event) {
+            if (event.target.matches('.effects-tab')) {
+                const effectName = event.target.dataset.effect;
+                // Remove active class from all tabs and content
+                document.querySelectorAll('.effects-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.effect-content').forEach(c => c.classList.remove('active'));
+
+                // Add active class to clicked tab and corresponding content
+                event.target.classList.add('active');
+                const contentElement = document.getElementById(effectName + '-content');
+                if (contentElement) {
+                    contentElement.classList.add('active');
+                }
+            }
+        });
+        
+        // Modal functionality
+        const modal = document.querySelector('.modal-overlay');
+        const modalClose = document.querySelector('.modal-close');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const readmeContent = document.querySelector('.readme-content');
+        const shareContent = document.querySelector('.share-content');
+
+        document.querySelector('.info-icon').addEventListener('click', () => {
+            modalTitle.textContent = "Lemon Synth";
+            readmeContent.style.display = 'block';
+            if (shareContent) shareContent.style.display = 'none';
+            modal.classList.add('active');
+        });
+
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Share functionality
+        const shareUrl = "https://websim.ai/@RaymondDukes706/lemon-synth/";
+        const shareTitle = "Check out Lemon Synth - a browser-based synthesizer on WebSim!";
+
+        document.getElementById('twitter-share').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareTitle)}`, '_blank');
+        });
+
+        document.getElementById('facebook-share').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank');
+        });
+
+        document.getElementById('reddit-share').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.open(`https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareTitle)}`, '_blank');
+        });
+
+        document.getElementById('linkedin-share').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.open(`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareTitle)}`, '_blank');
+        });
+
+         const copyButton = document.querySelector('.copy-button');
+         if (copyButton) {
+             copyButton.addEventListener('click', function() {
+                 const urlInput = document.querySelector('.share-url');
+                 if (urlInput) { 
+                     urlInput.select();
+                     try {
+                         document.execCommand('copy');
+                         this.textContent = 'Copied!';
+                         setTimeout(() => {
+                             this.textContent = 'Copy URL';
+                         }, 2000);
+                     } catch (err) {
+                         console.error('Failed to copy URL:', err);
+                         this.textContent = 'Copy Failed';
+                         setTimeout(() => {
+                             this.textContent = 'Copy URL';
+                         }, 2000);
+                     }
+                 }
+             });
+         }
+    </script>
+    <script>
+        // Handle theme selection
+        document.getElementById('theme-selector').addEventListener('change', function() {
+            // Remove all theme classes (including skeuomorphic!)
+            document.body.classList.remove(
+                'theme-default', 'theme-neumorphic', 'theme-glossy', 'theme-8bit', 
+                'theme-1bit', 'theme-aero', 'theme-aqua', 'theme-vista', 'theme-win95', 
+                'theme-c64', 'theme-dos', 'theme-dark', 'theme-malibu', 'theme-skeuomorphic',
+                'theme-glassmorphism', 'theme-pico8', 'theme-gameboy', 'theme-famicom', 
+                'theme-one-bit-bw', 'theme-skeuomorphic-wood', 'theme-black-glass'
+            );
+            
+            // Add selected theme class
+            const theme = this.value;
+            if (theme !== 'default') {
+                document.body.classList.add('theme-' + theme);
+            }
+            
+            // Save theme preference
+            localStorage.setItem('lemonSynthTheme', theme);
+        });
+        
+        // Load saved theme on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('lemonSynthTheme');
+            if (savedTheme) {
+                document.getElementById('theme-selector').value = savedTheme;
+                // Remove any theme- class before adding
+                document.body.className = document.body.className
+                  .split(/\s+/)
+                  .filter(cls => !cls.startsWith('theme-'))
+                  .join(' ');
+                if (savedTheme !== 'default') {
+                    document.body.classList.add('theme-' + savedTheme);
+                }
+            }
+        });
+    </script>
+    <script>
+        // Add Ko-fi button click handler
+        document.addEventListener('DOMContentLoaded', function() {
+          var kofiHeart = document.getElementById('kofi-heart');
+          if (kofiHeart) {
+            kofiHeart.addEventListener('click', function() {
+              window.open('https://ko-fi.com/raymonddukes#', '_blank');
+            });
+          }
+        });
+    </script>
+    <script>
+        // Set Anti-Alias LFOs to enabled by default on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure Anti-Alias checkbox is checked on UI and global state
+            let aaCheckboxInit = function() {
+                const aaCheckbox = document.getElementById('anti-alias');
+                if (aaCheckbox) {
+                    aaCheckbox.checked = true;
+                    window.antiAliasEnabled = true;
+                }
+            };
+            // In case it's injected after DOMContentLoaded, also watch for element.
+            aaCheckboxInit();
+            setTimeout(aaCheckboxInit, 250); // Second attempt after element creation
+            setTimeout(aaCheckboxInit, 800); // Fallback attempt in case module loads late
+
+            // Set Preset to "Default" by default if present
+            let setDefaultPreset = function() {
+                const presetSelect = document.getElementById('preset-select');
+                if (presetSelect) {
+                    for (let i = 0; i < presetSelect.options.length; i++) {
+                        if (
+                            presetSelect.options[i].text.trim().toLowerCase().startsWith("default")
+                        ) {
+                            presetSelect.selectedIndex = i;
+                            // Dispatch change if not already selected
+                            presetSelect.dispatchEvent(new Event('change'));
+                            break;
+                        }
+                    }
+                }
+            };
+            // Try immediately, then after preset list has loaded
+            setDefaultPreset();
+            setTimeout(setDefaultPreset, 400);
+            setTimeout(setDefaultPreset, 1200);
+        });
+    </script>
+    <script>
+        // ---- Move Rec/Play Buttons beside preset-management ----
+        // We do this after DOMContentLoaded so note-history.js has inserted the buttons.
+        document.addEventListener('DOMContentLoaded', function() {
+          // Wait a bit for note-history.js to add rec/play UI, then move it
+          setTimeout(function() {
+            var recContainer = document.querySelector('.rec-container');
+            var presetManagement = document.querySelector('.preset-management');
+            var placeholder = document.getElementById('note-rec-play-placeholder');
+
+            if (recContainer && presetManagement && placeholder) {
+              // Remove from the old location if present
+              if (recContainer.parentNode) {
+                recContainer.parentNode.removeChild(recContainer);
+              }
+              // Insert just after the last preset btn (using the placeholder)
+              placeholder.parentNode.replaceChild(recContainer, placeholder);
+              // Buffer: add a margin-left for separation
+              recContainer.style.marginLeft = "10px";
+              recContainer.style.display = "inline-flex";
+              recContainer.style.alignItems = "center";
+            }
+          }, 1200);
+        });
+
+    </script>
+    <script>
+        // Add Tuning Modal functionality and data
+        (function () {
+            // --- Elements ---
+            const tuningIcon = document.querySelector('.tuning-settings-icon');
+            const tuningModal = document.getElementById('tuning-modal');
+            const tuningModalClose = document.querySelector('.tuning-modal-close');
+            const tuningCancelBtn = document.getElementById('tuning-cancel-btn');
+            const tuningSaveBtn = document.getElementById('tuning-save-btn');
+            const tuningSystemSelect = document.getElementById('tuning-system');
+            const tuningCentsSection = document.getElementById('tuning-cents-section');
+            const tuningCentsValues = document.getElementById('tuning-cents-values');
+            const retuneBeforePlayCheckbox = document.getElementById('tuning-retune-before-play');
+
+            // --- Default tuning values ---
+            const noteNames = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+
+            // --- Set up default tuning (12-TET, retuneBeforePlay enabled) ---
+            // Default system: "equal", retuneBeforePlay: true
+            // Initialize tuningState here; it may be overwritten by localStorage (see below)
+            let tuningState = {
+                system: "equal",
+                cents: Array(12).fill(0),
+                retuneBeforePlay: true
+            };
+
+            // Helper: i18n for modal labels
+            function tr(key) {
+                let lang = (localStorage && localStorage.getItem('lemonSynthLanguage')) || 'en';
+                let t = (window.translations && window.translations[lang] && window.translations[lang][key]) ||
+                    (window.translations && window.translations['en'] && window.translations['en'][key]) ||
+                    key;
+                return t;
+            }
+
+            // Update UI for tuning modal (mainly for translations)
+            function updateTuningModalUI() {
+                document.getElementById('tuning-modal-title').textContent = tr('tuningTitle');
+                document.querySelectorAll('#tuning-system option').forEach(opt => {
+                    if (opt.dataset.i18nKey) opt.textContent = tr(opt.dataset.i18nKey);
+                });
+                document.querySelector('label[for="tuning-system"]').textContent = tr('tuningSystem');
+                document.querySelector('[data-i18n-key="tuningCentsAdjust"]').textContent = tr('tuningCentsAdjust');
+                document.querySelector('label[for="tuning-retune-before-play"] span, #tuning-retune-before-play+span').textContent = tr('retuneKeysBeforePlay');
+                if (document.querySelector('[data-i18n-key="tuningNoteHelp"]'))
+                    document.querySelector('[data-i18n-key="tuningNoteHelp"]').textContent = tr('tuningNoteHelp');
+                tuningSaveBtn.textContent = tr('saveTuning');
+                tuningCancelBtn.textContent = tr('cancelTuning');
+            }
+            window.addEventListener('lemonSynthLanguageChanged', updateTuningModalUI);
+
+            // Show/Hide Cents section depending on system
+            function handleTuningSystemChange() {
+                if (tuningSystemSelect.value === "custom") {
+                    tuningCentsSection.style.display = "";
+                    generateCentsInputs(tuningState.cents);
+                } else {
+                    tuningCentsSection.style.display = "none";
+                }
+            }
+
+            // Generate input fields for per-note cents
+            function generateCentsInputs(cents) {
+                tuningCentsValues.innerHTML = "";
+                noteNames.forEach((n, idx) => {
+                    const label = document.createElement('label');
+                    label.style.fontWeight = 'normal';
+                    label.style.fontSize = '12px';
+                    label.style.display = 'flex';
+                    label.style.alignItems = 'center';
+                    label.style.gap = '2px';
+
+                    label.textContent = n + ":";
+                    const input = document.createElement('input');
+                    input.type = 'number';
+                    input.min = -99;
+                    input.max = 99;
+                    input.value = cents[idx] || 0;
+                    input.style.width = "48px";
+                    input.style.marginLeft = "4px";
+                    input.addEventListener('input', (e) => {
+                        cents[idx] = parseInt(e.target.value, 10) || 0;
+                    });
+                    label.appendChild(input);
+                    tuningCentsValues.appendChild(label);
+                });
+            }
+
+            // Open modal handler
+            if (tuningIcon) {
+                tuningIcon.addEventListener('click', () => {
+                    readTuningSettingsFromStorage();
+                    applyTuningStateToModal();
+                    updateTuningModalUI();
+                    tuningModal.classList.add('active');
+                });
+            }
+            // Close modal
+            if (tuningModalClose) tuningModalClose.addEventListener('click', () => tuningModal.classList.remove('active'));
+            if (tuningCancelBtn) tuningCancelBtn.addEventListener('click', () => tuningModal.classList.remove('active'));
+            tuningModal.addEventListener('click', (e) => {
+                if (e.target === tuningModal) tuningModal.classList.remove('active');
+            });
+            // Save handler
+            if (tuningSaveBtn) tuningSaveBtn.addEventListener('click', () => {
+                // Save selected system and cents to localStorage/global state
+                tuningState.system = tuningSystemSelect.value;
+                tuningState.retuneBeforePlay = retuneBeforePlayCheckbox.checked;
+                if (tuningState.system === "custom") {
+                    // read cents from input fields
+                    const cents = [];
+                    tuningCentsValues.querySelectorAll('input').forEach((input, idx) => {
+                        cents[idx] = parseInt(input.value, 10) || 0;
+                    });
+                    tuningState.cents = cents;
+                }
+                saveTuningSettingsToStorage();
+                tuningModal.classList.remove('active');
+            });
+            // System change
+            tuningSystemSelect.addEventListener('change', handleTuningSystemChange);
+
+            // --- Data persistence: localStorage ---
+            function saveTuningSettingsToStorage() {
+                localStorage.setItem('lemonSynthTuningSettings', JSON.stringify(tuningState));
+            }
+            function readTuningSettingsFromStorage() {
+                const saved = localStorage.getItem('lemonSynthTuningSettings');
+                if (saved) {
+                    try {
+                        const obj = JSON.parse(saved);
+                        if (typeof obj === 'object') {
+                            // --- PATCH: set correct defaults for system/retune ---
+                            // Always default to "equal", and retuneBeforePlay: true, if not present
+                            tuningState = {
+                                system: obj.system || "equal",
+                                cents: Array.isArray(obj.cents) ? obj.cents.slice(0,12) : Array(12).fill(0),
+                                retuneBeforePlay: typeof obj.retuneBeforePlay === "boolean" ? obj.retuneBeforePlay : true
+                            };
+                        }
+                    } catch(e) { }
+                } else {
+                    // --- PATCH: If no settings in storage, initialize to defaults ---
+                    tuningState = {
+                        system: "equal",
+                        cents: Array(12).fill(0),
+                        retuneBeforePlay: true
+                    };
+                    saveTuningSettingsToStorage();
+                }
+            }
+            function applyTuningStateToModal() {
+                tuningSystemSelect.value = tuningState.system || "equal";
+                // PATCH: Always default retuneBeforePlay to true
+                retuneBeforePlayCheckbox.checked = typeof tuningState.retuneBeforePlay === "boolean" ? tuningState.retuneBeforePlay : true;
+                handleTuningSystemChange();
+                if (tuningState.system === "custom") {
+                    generateCentsInputs(tuningState.cents);
+                }
+            }
+            // --- Expose tuning adjustment function ---
+            window.lemonSynthGetTuning = function () {
+                // Called before notes are played; returns a function "getCentsFor(noteName, octave): number"
+                // e.g., noteName="C#", octave=4
+                const system = tuningState.system || "equal";
+                const baseCents = Array.isArray(tuningState.cents) ? tuningState.cents.slice(0,12) : Array(12).fill(0);
+                if (!window.lemonSynthTuningTables) window.lemonSynthTuningTables = {};
+                // Table of relative cents for the major scale for each system
+                // All systems are referenced with C as 0
+                const tables = window.lemonSynthTuningTables;
+                tables.equal = [0, 100,200,300,400,500,600,700,800,900,1000,1100];
+                tables.just = [0, 112,204,316,386,498,590,702,814,884,996,1088]; // Simple 5-limit JI approximations
+                tables.pythagorean = [0,90,204,294,386,498,588,702,792,884,996,1088];
+                tables['mean-tone'] = [0,76,193,310,386,503,579,697,773,890,1007,1083];
+                tables.werkmeister = [0, 90, 192, 294, 390, 498, 590, 702, 792, 888, 996, 1088]; // Slightly temperamental
+                // Use tuning table for built-in systems, or custom cents for custom
+                const getBaseCents = (nn) => {
+                    const idx = noteNames.indexOf(nn.replace(/#/g, "#"));
+                    if (system === "custom") return baseCents[idx] || 0;
+                    return (tables[system] || tables.equal)[idx] || 0;
+                };
+                return {
+                    getCentsFor: function(noteName, octave) {
+                        // noteName e.g. "C#", "G"
+                        return getBaseCents(noteName.replace(/[0-9]/g, "")) || 0;
+                    },
+                    system: system,
+                    centsTable: system === "custom" ? baseCents : (tables[system] || tables.equal),
+                    // PATCH: default to true if undefined
+                    retuneBeforePlay: typeof tuningState.retuneBeforePlay === "boolean" ? tuningState.retuneBeforePlay : true
+                };
+            };
+
+            // --- PATCH: On first load, forcibly apply correct default if storage empty ---
+            if (!localStorage.getItem('lemonSynthTuningSettings')) {
+                saveTuningSettingsToStorage();
+            }
+            // Ensure when page loads that all defaults are correct and box/check is visible
+            document.addEventListener('DOMContentLoaded', () => {
+                readTuningSettingsFromStorage();
+                applyTuningStateToModal();
+                updateTuningModalUI();
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+This project uses samples from the following sources, which are all licensed under the Creative Commons CC0 (Public Domain) license.
+
+1.  Glass Tap
+    -   Source: FreePats Project (http://freepats.zenvoid.org/ChromaticPercussion/glass.html)
+    -   License: CC0 Public Domain
+
+2.  Various orchestral and keyboard instruments
+    -   Source: VSCO 2 Community Edition (https://versilian-studios.com/vsco-community/)
+    -   Source: DS Orchestra Complete (https://imshovan.wordpress.com/ds-orchestra-complete/)
+    -   License: CC0 Public Domain
+    -   Note: "DS Orchestra Complete" is a compilation of samples from VSCO 2 CE, VCSL, The Alpine Project, and Virtual Playing Orchestra, all under CC0 licenses. It was compiled by Shovan Das.
+

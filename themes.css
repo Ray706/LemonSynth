@@ -1,0 +1,2181 @@
+@font-face {
+  font-family: 'AtariSmall';
+  src: url('AtariSmall.ttf') format('truetype');
+}
+
+/* Theme styles for Lemon Synth */
+
+/* Theme selector styles */
+#theme-selector-container {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 5px;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#theme-selector {
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    background-color: white;
+    cursor: pointer;
+}
+
+/* Default Theme (current style) - No additional styles needed */
+body.theme-default {
+    /* Current styles are already in style.css */
+}
+
+/* Neumorphic Theme */
+body.theme-neumorphic {
+    background: #e0e5ec;
+    color: #333;
+}
+
+body.theme-neumorphic #container,
+body.theme-neumorphic .modal-content,
+body.theme-neumorphic .oscillator-group,
+body.theme-neumorphic .effect-content,
+body.theme-neumorphic .eq-container,
+body.theme-neumorphic .octave-doubler-container,
+body.theme-neumorphic .note-history-container,
+body.theme-neumorphic #keyboard-controls > div,
+body.theme-neumorphic .oscillator-control,
+body.theme-neumorphic .effect-param {
+    background: #e0e5ec;
+    box-shadow: 8px 8px 15px #a3b1c6, -8px -8px 15px #ffffff;
+    border: none;
+}
+
+body.theme-neumorphic .key {
+    box-shadow: 5px 5px 10px #a3b1c6, -5px -5px 10px #ffffff;
+}
+
+body.theme-neumorphic input[type="range"] {
+    background: #e0e5ec;
+    box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff;
+}
+
+body.theme-neumorphic .preset-btn,
+body.theme-neumorphic #add-oscillator,
+body.theme-neumorphic button {
+    background: #e0e5ec;
+    box-shadow: 5px 5px 10px #a3b1c6, -5px -5px 10px #ffffff;
+    border: none;
+    color: #333;
+}
+
+body.theme-neumorphic .preset-btn:hover,
+body.theme-neumorphic #add-oscillator:hover,
+body.theme-neumorphic button:hover {
+    box-shadow: 7px 7px 12px #a3b1c6, -7px -7px 12px #ffffff;
+}
+
+body.theme-neumorphic .preset-btn:active,
+body.theme-neumorphic #add-oscillator:active,
+body.theme-neumorphic button:active {
+    box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff;
+}
+
+/* Glossy Web 2.0 Theme */
+body.theme-glossy {
+    --bg-color: #f0f0f0;
+    --text-color: #333;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+}
+
+body.theme-glossy #container,
+body.theme-glossy .modal-content {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    color: #333;
+}
+
+body.theme-glossy h1, 
+body.theme-glossy h2, 
+body.theme-glossy h3 {
+    color: #2980b9;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+body.theme-glossy .key {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(200, 200, 200, 0.5);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+body.theme-glossy .key.black {
+    background: rgba(50, 50, 50, 0.9);
+}
+
+body.theme-glossy .key.active {
+    background: linear-gradient(to bottom, #ffeb99, #f0c040);
+}
+
+body.theme-glossy .key.black.active {
+    background: linear-gradient(to bottom, #b38600, #8c6900);
+}
+
+body.theme-glossy .preset-btn,
+body.theme-glossy #add-oscillator,
+body.theme-glossy button {
+    background: linear-gradient(to bottom, #3498db, #2980b9);
+    border: 1px solid #2980b9;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+body.theme-glossy .preset-btn:hover,
+body.theme-glossy #add-oscillator:hover,
+body.theme-glossy button:hover {
+    background: linear-gradient(to bottom, #4aa3df, #3498db);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+/* 8-Bit Theme */
+body.theme-8bit {
+    background: #001100;
+    color: #00ff00;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    image-rendering: pixelated;
+}
+
+body.theme-8bit #container,
+body.theme-8bit .modal-content {
+    background-color: #000000;
+    border: 4px solid #00ff00;
+    box-shadow: 5px 5px 0 #003300;
+    padding: 15px;
+}
+
+body.theme-8bit h1, 
+body.theme-8bit h2, 
+body.theme-8bit h3 {
+    color: #ffff00;
+}
+
+body.theme-8bit label {
+    color: #00ff00;
+}
+
+body.theme-8bit .keyboard-hints,
+body.theme-8bit .midi-hint {
+    color: #00dd00;
+}
+
+body.theme-8bit .freq-label {
+    color: #00ff00;
+}
+
+body.theme-8bit .key {
+    background-color: #003300;
+    border: 2px solid #00ff00;
+    box-shadow: 2px 2px 0 #005500;
+}
+
+body.theme-8bit .key.black {
+    background-color: #002200;
+    border: 2px solid #008800;
+}
+
+body.theme-8bit .key.active {
+    background-color: #00aa00;
+}
+
+body.theme-8bit .key.black.active {
+    background-color: #008800;
+}
+
+body.theme-8bit .oscillator-control,
+body.theme-8bit .effect-param,
+body.theme-8bit #keyboard-controls > div {
+    background-color: #001a00;
+    border: 2px solid #00cc00;
+}
+
+body.theme-8bit input[type="range"] {
+    background-color: #001100;
+    border: 2px solid #00aa00;
+    height: 12px;
+}
+
+body.theme-8bit input[type="range"]::-webkit-slider-thumb {
+    background-color: #00ff00;
+    border: 2px solid #003300;
+    width: 12px;
+    height: 12px;
+}
+
+body.theme-8bit .preset-btn,
+body.theme-8bit #add-oscillator,
+body.theme-8bit button {
+    background-color: #005500;
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: 10px;
+    padding: 8px;
+    box-shadow: 2px 2px 0 #003300;
+}
+
+body.theme-8bit .preset-btn:hover,
+body.theme-8bit #add-oscillator:hover,
+body.theme-8bit button:hover {
+    background-color: #007700;
+}
+
+/* 1-Bit Theme */
+body.theme-1bit {
+    background: #000;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+}
+
+body.theme-1bit #container,
+body.theme-1bit .modal-content,
+body.theme-1bit .oscillator-group,
+body.theme-1bit .effect-content,
+body.theme-1bit .eq-container,
+body.theme-1bit .octave-doubler-container,
+body.theme-1bit .note-history-container {
+    background: #000;
+    border: 1px solid #fff;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+}
+
+body.theme-1bit h1, 
+body.theme-1bit h2, 
+body.theme-1bit h3 {
+    color: #fff;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+body.theme-1bit label {
+    color: #fff;
+}
+
+body.theme-1bit .keyboard-hints,
+body.theme-1bit .midi-hint {
+    color: #fff;
+}
+
+body.theme-1bit .freq-label {
+    color: #fff;
+}
+
+body.theme-1bit .key {
+    background: #000;
+    border: 1px solid #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    color: #fff;
+}
+
+body.theme-1bit .key.black {
+    background: #fff;
+    color: #000;
+}
+
+body.theme-1bit .key.active {
+    background: #fff;
+    color: #000;
+    border: 1px solid #fff;
+}
+
+body.theme-1bit .key.black.active {
+    background: #000;
+    color: #fff;
+    border: 1px solid #fff;
+}
+
+body.theme-1bit #keyboard-controls > div,
+body.theme-1bit .oscillator-control,
+body.theme-1bit .effect-param {
+    background: #000;
+    border: 1px solid #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+body.theme-1bit input[type="range"] {
+    background: #000;
+    border: 1px solid #fff;
+    height: 20px;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+body.theme-1bit input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    background: #fff;
+    border: none;
+    border-radius: 0;
+    width: 10px;
+    height: 20px;
+    cursor: pointer;
+}
+
+body.theme-1bit .preset-btn,
+body.theme-1bit #add-oscillator,
+body.theme-1bit button {
+    background: #000;
+    border: 1px solid #fff;
+    color: #fff;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    font-family: 'Courier New', monospace;
+}
+
+body.theme-1bit .preset-btn:active,
+body.theme-1bit #add-oscillator:active,
+body.theme-1bit button:active {
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+}
+
+body.theme-1bit #keyboard-controls label {
+    color: #fff;
+}
+
+body.theme-1bit .share-icon path,
+body.theme-1bit .keyboard-mapping-icon path {
+    fill: #fff;
+}
+
+body.theme-1bit .keyboard-mapping-instructions {
+    color: #000;
+}
+
+body.theme-1bit .key-mapping-item {
+    color: #000;
+}
+
+body.theme-1bit .oscillator-control.fat-control {
+    background: #fff;
+    border-color: #000;
+}
+
+body.theme-1bit #eq input[type="range"] {
+    -webkit-appearance: slider-vertical;
+    appearance: slider-vertical;
+    writing-mode: bt-lr;
+    background: #000;
+    border: 1px solid #fff;
+    height: 120px;
+    width: 20px;
+    border-radius: 0;
+    padding: 0;
+}
+
+body.theme-1bit #eq input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 10px;
+    background: #fff;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+body.theme-1bit .oscillator-control.fat-control label,
+body.theme-1bit .oscillator-control.fat-control span {
+    color: #000;
+}
+
+body.theme-1bit #midi-status-container {
+    background: #fff;
+    border: 1px solid #000;
+}
+
+body.theme-1bit #midi-status .status-connected,
+body.theme-1bit #midi-status .status-disconnected,
+body.theme-1bit #midi-status .midi-device-count,
+body.theme-1bit #midi-status .midi-message {
+    color: #000;
+}
+
+body.theme-1bit #midi-status .midi-device-count {
+    background: #fff;
+    border: 1px solid #000;
+}
+
+body.theme-1bit #tuning-modal .modal-content {
+    background: #000;
+    border: 1px solid #fff;
+    color: #fff;
+}
+
+body.theme-1bit #tuning-modal .modal-content h2,
+body.theme-1bit #tuning-modal .modal-content label,
+body.theme-1bit #tuning-modal .modal-content span,
+body.theme-1bit #tuning-modal .modal-content div {
+    color: #fff !important;
+}
+
+body.theme-1bit #tuning-modal .modal-content select,
+body.theme-1bit #tuning-modal .modal-content input[type=number] {
+    background: #000;
+    color: #fff;
+    border: 1px solid #fff;
+}
+
+body.theme-1bit #tuning-modal .modal-content input[type=checkbox] {
+    accent-color: #fff;
+}
+
+body.theme-1bit #tuning-modal .modal-content .modal-close {
+    color: #fff;
+}
+
+body.theme-1bit .key-mapping-item {
+    color: #000;
+}
+
+body.theme-1bit .oscillator-control.fat-control {
+    background: #fff;
+    border-color: #000;
+}
+
+body.theme-1bit .oscillator-control.fat-control label,
+body.theme-1bit .oscillator-control.fat-control span {
+    color: #000;
+}
+
+/* Windows Aero Theme */
+body.theme-aero {
+    background: linear-gradient(135deg, #75a8e7, #3a7bd5);
+    color: #333;
+}
+
+body.theme-aero #container,
+body.theme-aero .modal-content {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+body.theme-aero h1, 
+body.theme-aero h2, 
+body.theme-aero h3 {
+    color: #2980b9;
+    text-shadow: 0 0 10px rgba(0, 198, 251, 0.5);
+}
+
+body.theme-aero label {
+    color: #2980b9;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+body.theme-aero .keyboard-hints,
+body.theme-aero .midi-hint {
+    color: #eee;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+body.theme-aero .freq-label {
+    color: #2980b9;
+}
+
+body.theme-aero .key {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    color: #fff;
+}
+
+body.theme-aero .key.black {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.theme-aero .key.active {
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+body.theme-aero #keyboard-controls > div,
+body.theme-aero .oscillator-control,
+body.theme-aero .effect-param {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.theme-aero input[type="range"] {
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+}
+
+body.theme-aero input[type="range"]::-webkit-slider-thumb {
+    background: #2980b9;
+    box-shadow: 0 0 10px rgba(41, 128, 185, 0.5);
+}
+
+body.theme-aero .preset-btn,
+body.theme-aero #add-oscillator,
+body.theme-aero button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #2980b9;
+    backdrop-filter: blur(5px);
+}
+
+body.theme-aero .preset-btn:hover,
+body.theme-aero #add-oscillator:hover,
+body.theme-aero button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+body.theme-aero #keyboard-mapping-modal h2 {
+    color: #fff;
+}
+
+body.theme-aero #modal-title,
+body.theme-aero .share-content h3,
+body.theme-aero .share-content p {
+    color: #fff;
+}
+
+/* Mac Aqua Theme */
+body.theme-aqua {
+    background: #f2f2f2;
+    color: #333;
+}
+
+body.theme-aqua #container,
+body.theme-aqua .modal-content {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+body.theme-aqua h1, 
+body.theme-aqua h2, 
+body.theme-aqua h3 {
+    color: #007aff;
+}
+
+body.theme-aqua .key {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+body.theme-aqua .key.black {
+    background: #444;
+    border: 1px solid #333;
+}
+
+body.theme-aqua .key.active {
+    background: linear-gradient(to bottom, #64baff, #007aff);
+    color: white;
+}
+
+body.theme-aqua #keyboard-controls > div,
+body.theme-aqua .oscillator-control,
+body.theme-aqua .effect-param {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #e0e0e0;
+}
+
+body.theme-aqua input[type="range"] {
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 3px;
+}
+
+body.theme-aqua input[type="range"]::-webkit-slider-thumb {
+    background: #007aff;
+    width: 18px;
+    height: 18px;
+}
+
+body.theme-aqua .preset-btn,
+body.theme-aqua #add-oscillator,
+body.theme-aqua button {
+    background: linear-gradient(to bottom, #64baff, #007aff);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    padding: 8px 16px;
+}
+
+body.theme-aqua .preset-btn:hover,
+body.theme-aqua #add-oscillator:hover,
+body.theme-aqua button:hover {
+    background: linear-gradient(to bottom, #7dc4ff, #0088ff);
+}
+
+/* Windows Vista Theme */
+body.theme-vista {
+    background: #0a4e99 url('https://www.yazooy.com/Resources/Images/LemonSynth/Vistish-1.jfif') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+}
+
+body.theme-vista #container,
+body.theme-vista .modal-content {
+    background: rgba(16, 64, 128, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+}
+
+body.theme-vista h1, 
+body.theme-vista h2, 
+body.theme-vista h3 {
+    color: #fff;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+body.theme-vista label {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+body.theme-vista .keyboard-hints,
+body.theme-vista .midi-hint {
+    color: #eee;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+body.theme-vista .freq-label {
+    color: #000;
+}
+
+body.theme-vista .key {
+    background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+    border: 1px solid #999;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    color: #000;
+}
+
+body.theme-vista .key.black {
+    background: linear-gradient(to bottom, #444, #222);
+    border: 1px solid #000;
+}
+
+body.theme-vista .key.active {
+    background: linear-gradient(to bottom, #64baff, #007aff);
+    color: #fff;
+}
+
+body.theme-vista .key.black.active {
+    background: #008800;
+    color: #fff;
+}
+
+body.theme-vista .oscillator-control,
+body.theme-vista .effect-param,
+body.theme-vista #keyboard-controls > div {
+    background: rgba(0, 45, 90, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+body.theme-vista .preset-btn,
+body.theme-vista #add-oscillator,
+body.theme-vista button {
+    background: linear-gradient(to bottom, #5b9bd5, #3a7abd);
+    border: 1px solid #2a5a8d;
+    color: white;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+body.theme-vista .preset-btn:hover,
+body.theme-vista #add-oscillator:hover,
+body.theme-vista button:hover {
+    background: linear-gradient(to bottom, #6ba5db, #4a8ac9);
+}
+
+body.theme-vista #keyboard-controls label {
+    color: #fff;
+}
+
+body.theme-vista #midi-status .status-connected {
+    text-shadow: 0 0 4px #fff, 0 0 6px #fff;
+}
+
+body.theme-vista .share-icon path,
+body.theme-vista .keyboard-mapping-icon path {
+    fill: #fff;
+}
+
+body.theme-vista .keyboard-mapping-instructions p,
+body.theme-vista .key-mapping-item .key-mapping-note,
+body.theme-vista .key-mapping-item .key-mapping-physical {
+    color: #333;
+}
+
+/* Windows 95 Theme */
+body.theme-win95 {
+    background: #008080;
+    color: #000;
+    font-family: 'Tahoma', 'Arial', sans-serif;
+}
+
+body.theme-win95 #container,
+body.theme-win95 .modal-content {
+    background: #c0c0c0;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+body.theme-win95 h1, 
+body.theme-win95 h2, 
+body.theme-win95 h3 {
+    color: #000;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+}
+
+body.theme-win95 .key {
+    background: #c0c0c0;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+body.theme-win95 .key.black {
+    background: #808080;
+    border-top: 2px solid #a0a0a0;
+    border-left: 2px solid #a0a0a0;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+}
+
+body.theme-win95 .oscillator-control,
+body.theme-win95 .effect-param,
+body.theme-win95 #keyboard-controls > div,
+body.theme-win95 #controls > div,
+body.theme-win95 .doubler-control,
+body.theme-win95 .note-history-controls,
+body.theme-win95 .social-links a,
+body.theme-win95 .share-url-container,
+body.theme-win95 .keyboard-mapping-instructions,
+body.theme-win95 .key-mapping-item,
+body.theme-win95 .eq-slider-container {
+    background: #c0c0c0;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #808080;
+    border-bottom: 1px solid #808080;
+    border-radius: 0;
+}
+
+body.theme-win95 input[type="range"] {
+    background: #ffffff;
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    height: 20px;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+body.theme-win95 #eq input[type="range"] {
+    writing-mode: horizontal-tb !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 100%;
+}
+
+body.theme-win95 input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    background: #c0c0c0;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #808080;
+    border-bottom: 1px solid #808080;
+    border-radius: 0;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+body.theme-win95 input[type="range"]::-moz-range-thumb {
+    background: #c0c0c0;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #808080;
+    border-bottom: 1px solid #808080;
+    border-radius: 0;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+body.theme-win95 .preset-btn,
+body.theme-win95 #add-oscillator,
+body.theme-win95 button {
+    background: #c0c0c0;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
+    border-radius: 0;
+    color: #000;
+    box-shadow: none;
+    font-family: 'Tahoma', 'Arial', sans-serif;
+}
+
+body.theme-win95 .preset-btn:active,
+body.theme-win95 #add-oscillator:active,
+body.theme-win95 button:active {
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+body.theme-win95 .midi-export-btn {
+    background-color: #008080;
+    color: #fff;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #000;
+    border-bottom: 2px solid #000;
+}
+
+body.theme-win95 .midi-export-btn:active {
+    border-top: 2px solid #000;
+    border-left: 2px solid #000;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+}
+
+/* Commodore 64 Theme */
+body.theme-c64 {
+    background: #4040e0;
+    color: #b8b8ff;
+    font-family: 'C64', 'Courier New', monospace;
+}
+
+body.theme-c64 #container,
+body.theme-c64 .modal-content {
+    background: #2020a0;
+    border: 3px solid #a0a0ff;
+    border-radius: 0;
+}
+
+body.theme-c64 h1, 
+body.theme-c64 h2, 
+body.theme-c64 h3 {
+    color: #ffff80;
+}
+
+body.theme-c64 label {
+    color: #b8b8ff;
+}
+
+body.theme-c64 .keyboard-hints,
+body.theme-c64 .midi-hint {
+    color: #b8b8ff;
+}
+
+body.theme-c64 .freq-label {
+    color: #9090D0;
+}
+
+body.theme-c64 .key {
+    background: #5050ff;
+    border: 2px solid #a0a0ff;
+    border-radius: 0;
+    color: #ffff80;
+}
+
+body.theme-c64 .key.black {
+    background: #2020a0;
+    border: 2px solid #a0a0ff;
+}
+
+body.theme-c64 .key.active {
+    background: #00aa00;
+}
+
+body.theme-c64 .oscillator-control,
+body.theme-c64 .effect-param,
+body.theme-c64 #keyboard-controls > div {
+    background: #2020a0;
+    border: 2px solid #a0a0ff;
+    border-radius: 0;
+}
+
+body.theme-c64 .doubler-control,
+body.theme-c64 .eq-slider-container {
+    background: #2020a0;
+    border: 2px solid #a0a0ff;
+    border-radius: 0;
+    padding: 8px;
+    box-shadow: none;
+}
+
+body.theme-c64 .eq-slider-container {
+    padding-bottom: 5px;
+}
+
+body.theme-c64 input[type="range"] {
+    background: #4040e0;
+    border: 2px solid #a0a0ff;
+    height: 10px;
+    border-radius: 0;
+}
+
+body.theme-c64 input[type="range"]::-webkit-slider-thumb {
+    background: #ffff80;
+    border: none;
+    border-radius: 0;
+    width: 10px;
+    height: 15px;
+}
+
+body.theme-c64 .preset-btn,
+body.theme-c64 #add-oscillator,
+body.theme-c64 button {
+    background: #5050ff;
+    border: 2px solid #a0a0ff;
+    border-radius: 0;
+    color: #ffff80;
+    font-family: 'C64', 'Courier New', monospace;
+    font-size: 10px;
+    padding: 8px;
+    box-shadow: 2px 2px 0 #003300;
+}
+
+body.theme-c64 .preset-btn:hover,
+body.theme-c64 #add-oscillator:hover,
+body.theme-c64 button:hover {
+    background: #6060ff;
+}
+
+body.theme-c64 #midi-status .midi-message {
+    color: #333;
+}
+
+body.theme-c64 .status-connected {
+    color: #ffff80;
+}
+
+body.theme-c64 .share-icon path,
+body.theme-c64 .keyboard-mapping-icon path {
+    fill: #9090D0;
+}
+
+body.theme-c64 #keyboard-controls label {
+    color: #9090D0;
+}
+
+body.theme-c64 .doubler-control label,
+body.theme-c64 .doubler-control span {
+    color: #9090D0 !important;
+}
+
+body.theme-c64 .octave-doubler-container .doubler-control label,
+body.theme-c64 .octave-doubler-container .doubler-control span {
+    color: #2020A0;
+}
+
+body.theme-c64 .note-history-controls .midi-export-btn,
+body.theme-c64 .note-history-controls .import-json-btn {
+    color: #ffff80;
+}
+
+body.theme-c64 .readme-content {
+    color: #2020A0;
+}
+
+body.theme-c64 #tuning-modal h2,
+body.theme-c64 #tuning-modal label,
+body.theme-c64 #tuning-modal span {
+    color: #2020A0;
+}
+
+body.theme-c64 #tuning-modal #tuning-system {
+    background: #4040e0;
+    border: 1px solid #a0a0ff;
+    color: #b8b8ff;
+}
+
+body.theme-c64 .keyboard-mapping-instructions p {
+    color: #2020A0;
+}
+
+body.theme-c64 .oscillator-control input[type="range"],
+body.theme-c64 .effect-param input[type="range"],
+body.theme-c64 .doubler-control input[type="range"] {
+    height: 10px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+body.theme-c64 #eq input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: #4040e0;
+    border: 2px solid #a0a0ff;
+    border-radius: 0;
+}
+
+body.theme-c64 .oscillator-control input[type="range"]::-webkit-slider-thumb,
+body.theme-c64 .effect-param input[type="range"]::-webkit-slider-thumb,
+body.theme-c64 .doubler-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 20px;
+    background: #ffff80;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+body.theme-c64 #eq input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 10px;
+    background: #ffff80;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+body.theme-c64 .effect-title label {
+    background: #ffff80;
+    color: #2020a0;
+    padding: 2px 6px;
+    border-radius: 0;
+    border: 1px solid #a0a0ff;
+}
+
+body.theme-c64 .effect-title label input[type="checkbox"] {
+    accent-color: #2020a0;
+    vertical-align: middle;
+}
+
+body.theme-c64 .effects-tab.active {
+    background: #2020a0;
+    color: #ffff80;
+    border-bottom: 3px solid #a0a0ff;
+}
+
+/* DOS Theme */
+body.theme-dos {
+    background: #000;
+    color: #ccc;
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+body.theme-dos #container,
+body.theme-dos .modal-content {
+    background: #000080;
+    border: 1px solid #aaa;
+    border-radius: 0;
+    box-shadow: none;
+    color: #ccc;
+}
+
+body.theme-dos h1, 
+body.theme-dos h2, 
+body.theme-dos h3 {
+    color: #fff;
+}
+
+body.theme-dos label {
+    color: #ccc;
+}
+
+body.theme-dos .keyboard-hints,
+body.theme-dos .midi-hint {
+    color: #ccc;
+}
+
+body.theme-dos .freq-label {
+    color: #000080;
+}
+
+body.theme-dos .key {
+    background: #000080;
+    border: 1px solid #aaa;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.theme-dos .key.black {
+    background: #000040;
+}
+
+body.theme-dos .key.active {
+    background: #00aa00;
+}
+
+body.theme-dos .key.black.active {
+    background: #008800;
+}
+
+body.theme-dos #keyboard-controls > div,
+body.theme-dos .oscillator-control,
+body.theme-dos .effect-param {
+    background: rgba(0, 45, 90, 0.7);
+    border: 1px solid #aaa;
+    border-radius: 0;
+}
+
+body.theme-dos input[type="range"] {
+    background: #aaa;
+    height: 10px;
+    border-radius: 0;
+}
+
+body.theme-dos input[type="range"]::-webkit-slider-thumb {
+    background: #fff;
+    border-radius: 0;
+    width: 10px;
+    height: 15px;
+}
+
+body.theme-dos .preset-btn,
+body.theme-dos #add-oscillator,
+body.theme-dos button {
+    background: #aaa;
+    color: #000;
+    border: 1px solid #fff;
+    border-radius: 0;
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+body.theme-dos .preset-btn:hover,
+body.theme-dos #add-oscillator:hover,
+body.theme-dos button:hover {
+    background: #fff;
+}
+
+body.theme-dos #keyboard-controls label {
+    color: #fff;
+}
+
+body.theme-dos .octave-doubler-container .doubler-control label,
+body.theme-dos .octave-doubler-container .doubler-control span {
+    color: #000080;
+}
+
+body.theme-dos .note-history-controls .midi-export-btn {
+    color: #fff;
+}
+
+body.theme-dos #midi-status,
+body.theme-dos #midi-status .midi-message {
+    color: #fff;
+}
+
+body.theme-dos .share-icon path,
+body.theme-dos .keyboard-mapping-icon path {
+    fill: #fff;
+}
+
+body.theme-dos .keyboard-mapping-instructions p {
+    color: #000080;
+}
+
+body.theme-dos .key-mapping-physical,
+body.theme-dos .share-url-container,
+body.theme-dos .share-url {
+    background-color: #fff;
+    color: #333;
+}
+
+body.theme-dos .share-url {
+    border-color: #888;
+}
+
+body.theme-dos .readme-content {
+    color: #333; 
+}
+
+body.theme-dos #tuning-modal .modal-content {
+    background: #c0c0c0; 
+    color: #000; 
+}
+
+body.theme-dos #tuning-modal label,
+body.theme-dos #tuning-modal h2 {
+    color: #000 !important; 
+}
+
+body.theme-dos #tuning-modal #tuning-system {
+    background: #fff;
+    border: 1px solid #808080;
+    color: #000;
+}
+
+body.theme-dos #tuning-modal .tuning-modal-close {
+    color: #000;
+}
+
+body.theme-dos #tuning-modal .preset-btn {
+    background: #c0c0c0;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
+    color: #000;
+}
+
+body.theme-dos #tuning-modal .preset-btn:active {
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+body.theme-dos #tuning-modal label[for="tuning-system"] {
+    color: #000 !important;
+}
+
+/* Contemporary Dark Theme */
+body.theme-dark {
+    background: #121212;
+    color: #e0e0e0;
+}
+
+body.theme-dark #container,
+body.theme-dark .modal-content {
+    background: #1e1e1e;
+    border: 1px solid #333;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+body.theme-dark h1, 
+body.theme-dark h2, 
+body.theme-dark h3 {
+    color: #f0c040;
+}
+
+body.theme-dark label {
+    color: #ddd;
+}
+
+body.theme-dark #keyboard-controls label {
+    color: #f0f0f0;
+}
+
+body.theme-dark .keyboard-hints,
+body.theme-dark .midi-hint {
+    color: #aaa;
+}
+
+body.theme-dark .freq-label {
+    color: #333;
+}
+
+body.theme-dark .icon path {
+    fill: #fff;
+}
+
+body.theme-dark .key {
+    background: #2c2c2c;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+body.theme-dark .key.black {
+    background: #181818;
+    border: 1px solid #333;
+}
+
+body.theme-dark .key.active {
+    background: #f0c040;
+    color: #121212;
+}
+
+body.theme-dark .key.black.active {
+    background: #d4a520;
+    color: #121212;
+    border: 1px solid #555;
+}
+
+body.theme-dark .keyboard-mapping-physical {
+    background-color: #ddd;
+    color: #333;
+}
+
+body.theme-dark .readme-content {
+    color: #333; 
+}
+
+body.theme-dark #tuning-modal label[for="tuning-system"],
+body.theme-dark #tuning-modal #tuning-retune-before-play + span {
+    color: #333;
+}
+
+body.theme-dark .octave-doubler-container .doubler-control label,
+body.theme-dark .octave-doubler-container .doubler-control span {
+    color: #333;
+}
+
+body.theme-dark .keyboard-mapping-instructions {
+    background-color: #bbb;
+    color: #333;
+}
+
+body.theme-dark #keyboard-controls > div,
+body.theme-dark .oscillator-control,
+body.theme-dark .effect-param {
+    background: #2a2a2a;
+    border: 1px solid #444;
+}
+
+body.theme-dark input[type="range"] {
+    background: #444;
+    border: none;
+}
+
+body.theme-dark input[type="range"]::-webkit-slider-thumb {
+    background: #f0c040;
+}
+
+body.theme-dark .preset-btn,
+body.theme-dark #add-oscillator,
+body.theme-dark button {
+    background: #333;
+    border: 1px solid #555;
+    color: #e0e0e0;
+}
+
+body.theme-dark .preset-btn:hover,
+body.theme-dark #add-oscillator:hover,
+body.theme-dark button:hover {
+    background: #444;
+    border: 1px solid #666;
+}
+
+body.theme-dark .note-history-controls .midi-export-btn {
+    color: #fff;
+}
+
+body.theme-dark .octave-doubler-container .doubler-control label,
+body.theme-dark .octave-doubler-container .doubler-control span {
+    color: #333;
+}
+
+/* Malibu Blue Theme */
+body.theme-malibu {
+    background: linear-gradient(135deg, #00c6fb, #005bea);
+    color: #fff;
+}
+
+body.theme-malibu #container,
+body.theme-malibu .modal-content {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 91, 234, 0.3);
+}
+
+body.theme-malibu h1, 
+body.theme-malibu h2, 
+body.theme-malibu h3 {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(0, 198, 251, 0.5);
+}
+
+body.theme-malibu .key {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    color: #fff;
+}
+
+body.theme-malibu .key.black {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.theme-malibu .key.active {
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+body.theme-malibu #keyboard-controls > div,
+body.theme-malibu .oscillator-control,
+body.theme-malibu .effect-param {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.theme-malibu input[type="range"] {
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+}
+
+body.theme-malibu input[type="range"]::-webkit-slider-thumb {
+    background: #005bea;
+    box-shadow: 0 0 10px rgba(0, 91, 234, 0.5);
+}
+
+body.theme-malibu .preset-btn,
+body.theme-malibu #add-oscillator,
+body.theme-malibu button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #005bea;
+    backdrop-filter: blur(5px);
+}
+
+body.theme-malibu .preset-btn:hover,
+body.theme-malibu #add-oscillator:hover,
+body.theme-malibu button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+body.theme-malibu .effects-tab {
+    color: #005bea;
+}
+
+body.theme-malibu .effects-tab.active {
+    color: #fff;
+    background: rgba(0, 91, 234, 0.5);
+    border-bottom: 3px solid #fff;
+}
+
+body.theme-malibu .note-history-controls .midi-export-btn {
+    color: #fff;
+}
+
+body.theme-malibu .share-icon path,
+body.theme-malibu .keyboard-mapping-icon path {
+    fill: #fff;
+}
+
+body.theme-malibu .keyboard-mapping-instructions p,
+body.theme-malibu .key-mapping-item .key-mapping-note,
+body.theme-malibu .key-mapping-item .key-mapping-physical,
+body.theme-malibu .key-mapping-header {
+    color: #005bea;
+}
+
+body.theme-malibu .oscillator-control input[type="range"]::-webkit-slider-thumb {
+    background: #005bea;
+}
+
+body.theme-malibu .keyboard-hints,
+body.theme-malibu .midi-hint {
+    color: #fff;
+}
+
+/* Skeuomorphic Theme */
+body.theme-skeuomorphic {
+    background: #dac091 url('data:image/svg+xml;utf8,<svg fill="none" xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect fill="%23ffe5b6" width="600" height="600"/><ellipse opacity="0.13" cx="200" cy="420" rx="310" ry="120" fill="%23aaa27a"/><ellipse opacity="0.13" cx="400" cy="120" rx="340" ry="140" fill="%23fff5c5"/></svg>') repeat;
+    background-size: cover;
+    color: #4d411f;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+body.theme-skeuomorphic #container,
+body.theme-skeuomorphic .modal-content,
+body.theme-skeuomorphic .oscillator-group,
+body.theme-skeuomorphic .effect-content,
+body.theme-skeuomorphic .eq-container,
+body.theme-skeuomorphic .octave-doubler-container,
+body.theme-skeuomorphic .note-history-container {
+    background: linear-gradient(145deg, #fff7e1 85%, #d4b374 100%);
+    border-radius: 15px;
+    box-shadow: 
+      0 10px 36px 0 rgba(137,100,40,0.22),
+      0 2px 4px 0 rgba(110, 81, 36, 0.13),
+      inset 0px 2px 10px rgba(230, 200, 100, 0.25);
+    border: 1px solid #e8dbc6;
+    padding: 20px 0;
+}
+
+body.theme-skeuomorphic h1,
+body.theme-skeuomorphic h2,
+body.theme-skeuomorphic h3 {
+    color: #a78028;
+    text-shadow: 1px 2px 1px #fff4c6, 0 1px 12px #f2e3a2;
+    font-family: 'Georgia', serif;
+}
+
+body.theme-skeuomorphic .key {
+    background: linear-gradient(to bottom, #fff7e6 80%, #e9c66d 120%);
+    border: 1.5px solid #ecd49c;
+    border-bottom: 3px solid #ceb672;
+    border-radius: 4px 4px 8px 8px;
+    box-shadow: 0 3px 6px #e9d3a1, 0 1px 2px #bca15b;
+    color: #54481e;
+}
+
+body.theme-skeuomorphic .key.black {
+    background: linear-gradient(to bottom, #b19763 60%, #534626 90%);
+    border: 1.5px solid #705c2d;
+    color: #fff4de;
+    box-shadow: 0 2px 7px #917d53;
+}
+
+body.theme-skeuomorphic .key.active {
+    background: linear-gradient(to bottom, #fff6a0 60%, #f5e475 100%);
+    box-shadow: 0 2px 16px 4px #e7d160, 0 0 0 2px #d4b352;
+}
+
+body.theme-skeuomorphic .key.black.active {
+    background: linear-gradient(to bottom, #f3e46a 60%, #b19763 100%);
+    color: #695200;
+    box-shadow: 0 6px 16px 2px #d4c145, 0 0 0 2px #a88c35;
+}
+
+body.theme-skeuomorphic #keyboard-controls > div,
+body.theme-skeuomorphic .oscillator-control,
+body.theme-skeuomorphic .effect-param {
+    background: linear-gradient(135deg, #fbf6e9 80%, #e2c993 100%);
+    border-radius: 10px;
+    border: 1px solid #ebdbb7;
+    box-shadow: 0 2px 5px #e9d89b, 0 1px 3px #cabc97;
+    color: #7e6d36;
+}
+
+body.theme-skeuomorphic #keyboard-controls label,
+body.theme-skeuomorphic .oscillator-control label,
+body.theme-skeuomorphic .effect-param label {
+    color: #60512b;
+}
+
+body.theme-skeuomorphic input[type="range"] {
+    background: #ede2bb;
+    height: 12px;
+    border-radius: 8px;
+    border: 1px solid #c8ad61;
+    box-shadow: 0 2px 5px 0 #eee2b5, inset 0 1px 2px #c7a250;
+}
+
+body.theme-skeuomorphic input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    background: linear-gradient(145deg, #fff4c0 88%, #a67823 145%);
+    border-radius: 16px;
+    border: 1.5px solid #c5ab5a;
+    width: 24px;
+    height: 24px;
+    box-shadow: 0 2px 5px #ceb87a;
+}
+
+body.theme-skeuomorphic input[type="range"]:focus::-webkit-slider-thumb {
+    border: 2px solid #ceb154;
+}
+
+body.theme-skeuomorphic .preset-btn,
+body.theme-skeuomorphic #add-oscillator,
+body.theme-skeuomorphic button {
+    background: linear-gradient(0deg, #ffe7a8 90%, #d6b15d 100%);
+    border: 1.5px solid #eed18a;
+    color: #7d681e;
+    border-radius: 9px;
+    box-shadow: 0 6px 16px #f3dba1, 0 1px 3px #cab367;
+    font-family: 'Georgia', serif;
+    text-shadow: 1px 1px 0 #fff8e1;
+    font-weight: bold;
+    transition: all 0.22s;
+}
+
+body.theme-skeuomorphic .preset-btn:hover,
+body.theme-skeuomorphic #add-oscillator:hover,
+body.theme-skeuomorphic button:hover {
+    background: linear-gradient(0deg, #fff5cd 80%, #e9b231 120%);
+    color: #b67c13;
+    box-shadow: 0 0 24px 4px #fceabb, 0 0 0 3px #ddb23c;
+}
+
+body.theme-skeuomorphic .oscillator-group {
+    background: linear-gradient(135deg, #fffae3 80%, #ecdca1 100%);
+    border-radius: 12px;
+    box-shadow: 0 5px 22px #f3e4bc, 0 1px 4px #d5c68f;
+}
+
+body.theme-skeuomorphic .oscillator-control.fat-control {
+    background: linear-gradient(90deg, #fff7d8 72%, #ffe88e 130%);
+    border: 1.5px solid #f5e3a1;
+    color: #a78028;
+}
+
+body.theme-skeuomorphic .oscillator-control.fat-control label {
+    color: #b89242;
+}
+
+body.theme-skeuomorphic .note-history-container {
+    background: linear-gradient(145deg, #fff4d6 85%, #f5e2b2 100%);
+    border-radius: 10px;
+    box-shadow: 0 3px 18px 4px #efdcba;
+    border: 1px solid #edd596;
+    color: #7e6931;
+}
+
+body.theme-skeuomorphic .preset-btn:active,
+body.theme-skeuomorphic #add-oscillator:active,
+body.theme-skeuomorphic button:active {
+    background: linear-gradient(0deg, #edd07b 85%, #ffe7b5 135%);
+    box-shadow: 0 2px 8px #dac073, 0 0px 0px #000;
+    color: #b67c13;
+}
+
+body.theme-skeuomorphic .effect-title h3 {
+    color: #b68720;
+    text-shadow: 1px 1px 6px #f1e1ac;
+}
+
+body.theme-skeuomorphic .modal-overlay {
+    background: rgba(225, 205, 154, 0.5);
+}
+
+body.theme-skeuomorphic .modal-content {
+    background: linear-gradient(150deg, #fff8e6 80%, #f0deab 100%);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(168, 129, 33, 0.19), 0 1px 4px #cab367;
+    border: 1.5px solid #ecd492;
+    color: #7d681e;
+}
+
+body.theme-skeuomorphic .key-mapping-item {
+    background: linear-gradient(120deg, #f8f0cf 85%, #e0ca97 120%);
+    border-color: #efd583;
+    color: #806e37;
+    font-family: 'Georgia', serif;
+}
+
+body.theme-skeuomorphic .key-mapping-item.selected {
+    background: #ffeaa2;
+    border-color: #c6ae5c;
+    box-shadow: 0 0 12px #e4cc78;
+}
+
+body.theme-skeuomorphic #eq input[type="range"] {
+    background: #eee0ba;
+    border: 1.3px solid #cab063;
+}
+
+body.theme-skeuomorphic #eq input[type="range"]::-webkit-slider-thumb {
+    background: linear-gradient(120deg, #fdf7be 50%, #e3c16f 100%);
+    border: 1.5px solid #e3c16f;
+    width: 18px;
+    height: 18px;
+    border-radius: 12px;
+}
+
+body.theme-skeuomorphic .freq-label {
+    color: #60512b;
+}
+
+body.theme-skeuomorphic #theme-selector-container {
+  background: linear-gradient(90deg, #ffefc6 85%, #ecd190 100%);
+  border: 1.5px solid #ecd190;
+  box-shadow: 0 1px 6px 0 #c9b275;
+}
+
+body.theme-skeuomorphic #theme-selector {
+  background: #ffeebf;
+  border: 1.2px solid #efd17c;
+  color: #a78028;
+}
+
+/* Lemony Glassmorphism Theme */
+body.theme-glassmorphism {
+    background: #1a1a1a url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><defs><filter id="f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40" /></filter></defs><circle cx="100" cy="100" r="150" fill="%23f0c040" filter="url(%23f)" opacity="0.3" /><circle cx="700" cy="600" r="200" fill="%239acd32" filter="url(%23f)" opacity="0.3" /><circle cx="50" cy="700" r="100" fill="%23f0c040" filter="url(%23f)" opacity="0.2" /><circle cx="600" cy="50" r="120" fill="%23adff2f" filter="url(%23f)" opacity="0.25" /></svg>') no-repeat center center fixed;
+    background-size: cover;
+    color: #f0f0f0;
+}
+
+body.theme-glassmorphism #container,
+body.theme-glassmorphism .modal-content,
+body.theme-glassmorphism .oscillator-group,
+body.theme-glassmorphism .effect-content,
+body.theme-glassmorphism .eq-container,
+body.theme-glassmorphism .octave-doubler-container,
+body.theme-glassmorphism .note-history-container,
+body.theme-glassmorphism .preset-management,
+body.theme-glassmorphism #keyboard-controls > div,
+body.theme-glassmorphism .oscillator-control,
+body.theme-glassmorphism .effect-param {
+    background: rgba(40, 40, 40, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    color: #f0f0f0;
+}
+
+body.theme-glassmorphism h1, 
+body.theme-glassmorphism h2, 
+body.theme-glassmorphism h3 {
+    color: #f0c040;
+    text-shadow: 0 0 8px rgba(240, 192, 64, 0.5);
+}
+
+body.theme-glassmorphism label {
+    color: #f0f0f0;
+}
+
+body.theme-glassmorphism #keyboard-controls label {
+    color: white;
+}
+
+body.theme-glassmorphism .keyboard-hints,
+body.theme-glassmorphism .midi-hint {
+    color: #ddd;
+}
+
+body.theme-glassmorphism .freq-label {
+    color: #f0f0f0;
+}
+
+body.theme-glassmorphism .key {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    color: #e0e0e0;
+}
+
+body.theme-glassmorphism .key.black {
+    background: #181818;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.theme-glassmorphism .key.active {
+    background: rgba(240, 192, 64, 0.5);
+    box-shadow: 0 0 15px rgba(240, 192, 64, 0.7);
+    color: #fff;
+    border-color: rgba(240, 192, 64, 0.8);
+}
+
+body.theme-glassmorphism input[type="range"] {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+body.theme-glassmorphism input[type="range"]::-webkit-slider-thumb {
+    background: #f0c040;
+    box-shadow: 0 0 8px rgba(240, 192, 64, 0.5);
+}
+
+body.theme-glassmorphism .preset-btn,
+body.theme-glassmorphism #add-oscillator,
+body.theme-glassmorphism button {
+    background: rgba(240, 192, 64, 0.3);
+    border: 1px solid rgba(240, 192, 64, 0.5);
+    color: #fff;
+    backdrop-filter: blur(2px);
+}
+
+body.theme-glassmorphism .note-history-controls .midi-export-btn {
+    color: white !important;
+}
+
+body.theme-glassmorphism .preset-btn:hover,
+body.theme-glassmorphism #add-oscillator:hover,
+body.theme-glassmorphism button:hover {
+    background: rgba(240, 192, 64, 0.5);
+    box-shadow: 0 0 15px rgba(240, 192, 64, 0.4);
+}
+
+body.theme-glassmorphism select {
+    background: rgba(30, 30, 30, 0.7);
+    color: #f0f0f0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.theme-glassmorphism .effects-tab.active {
+    background: rgba(240, 192, 64, 0.2);
+    color: #f0c040;
+}
+
+body.theme-glassmorphism .modal-overlay {
+    background: rgba(20, 20, 20, 0.6);
+}
+
+body.theme-glassmorphism #theme-selector,
+body.theme-glassmorphism #language-selector {
+  background: rgba(30, 30, 30, 0.7);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #f0f0f0;
+}
+
+body.theme-glassmorphism #theme-selector-container {
+  background: transparent;
+}
+
+body.theme-glassmorphism .key-mapping-item {
+    background: rgba(50, 50, 50, 0.5);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #eee;
+}
+
+body.theme-glassmorphism .key-mapping-item.selected {
+    background: rgba(240, 192, 64, 0.3);
+    border-color: #f0c040;
+}
+
+body.theme-glassmorphism #eq input[type="range"]::-webkit-slider-thumb {
+    background: #e6b800;
+}
+
+body.theme-glassmorphism .share-icon path,
+body.theme-glassmorphism .keyboard-mapping-icon path {
+    fill: #FFD700;
+}
+
+body.theme-glassmorphism #tuning-modal label[for="tuning-system"],
+body.theme-glassmorphism #tuning-modal #tuning-retune-before-play + span {
+    color: #333;
+}
+
+body.theme-glassmorphism .fat-control label,
+body.theme-glassmorphism .fat-control span {
+    color: white;
+}
+
+body.theme-glassmorphism .key-mapping-physical {
+    color: black;
+}
+
+/* --- NEW THEMES FROM 8-BIT GAME BOY SYNTHESIZER PROJECT --- */
+
+/* PICO-8 Theme (from your .theme-8bit) */
+body.theme-pico8 {
+  background: #222034;
+  color: #fff;
+  font-family: 'VT323', monospace;
+  image-rendering: pixelated;
+}
+body.theme-pico8 #container, body.theme-pico8 .modal-content {
+  background: #29366f;
+  border: 4px solid #ff004d;
+}
+body.theme-pico8 h1, body.theme-pico8 h2, body.theme-pico8 h3 { color: #ff004d; }
+body.theme-pico8 .key.white { background: #cbdbfc; color: #1a1c2c; }
+body.theme-pico8 .key.black { background: #29366f; color: #cbdbfc; }
+body.theme-pico8 .key.active { background: #ff77a8; }
+body.theme-pico8 .key.black.active { background: #ff004d; }
+body.theme-pico8 .oscillator-control, body.theme-pico8 .effect-param, body.theme-pico8 #keyboard-controls > div, body.theme-pico8 .preset-management, body.theme-pico8 .note-history-container, body.theme-pico8 .eq-container { background: #1a1c2c; border: 2px solid #ff004d; }
+body.theme-pico8 input[type="range"]::-webkit-slider-thumb { background: #ff004d; border-radius: 0; width: 10px; height: 20px;}
+
+body.theme-pico8 button, body.theme-pico8 .preset-btn { background: #ff004d; color: #fff; border: none; border-radius: 0; }
+
+body.theme-pico8 select { background: #29366f; color: #fff; border: 2px solid #ff004d; border-radius: 0; }
+
+body.theme-pico8 .effects-tab.active { background: #ff004d; color: #fff; border-bottom-color: #fff; }
+
+/* Game Boy Theme */
+body.theme-gameboy {
+  background: #c4cfa1;
+  color: #0f380f;
+  font-family: 'VT323', monospace;
+  image-rendering: pixelated;
+}
+body.theme-gameboy #container, body.theme-gameboy .modal-content { background: #9bbc0f; border: 1px solid #306230; }
+body.theme-gameboy h1, body.theme-gameboy h2, body.theme-gameboy h3 { color: #0f380f; }
+body.theme-gameboy .key.white { background: #8bac0f; border: 1px solid #306230; color: #0f380f; }
+body.theme-gameboy .key.black { background: #306230; border: 1px solid #0a280a; color: #c4cfa1; }
+body.theme-gameboy .key.active { background: #0f380f; }
+body.theme-gameboy .key.black.active { background: #8bac0f; }
+body.theme-gameboy .oscillator-control, body.theme-gameboy .effect-param, body.theme-gameboy #keyboard-controls > div, body.theme-gameboy .preset-management, body.theme-gameboy .note-history-container, body.theme-gameboy .eq-container { background: #9bbc0f; border: 1px solid #306230; }
+body.theme-gameboy input[type="range"]::-webkit-slider-thumb { background: #0f380f; border-radius: 0; width: 8px; height: 12px;}
+body.theme-gameboy button, body.theme-gameboy .preset-btn { background: #0f380f; color: #c4cfa1; border-radius: 2px; border: 1px solid #0a280a; box-shadow: 2px 2px 0px #888; text-transform: uppercase; }
+body.theme-gameboy select { background: #8bac0f; color: #0f380f; border: 1px solid #306230; border-radius: 2px; }
+
+/* Famicom/NES Theme */
+body.theme-famicom {
+  background: #dcdcdc;
+  color: #222;
+  font-family: 'AtariSmall', 'Press Start 2P', cursive;
+  font-size: 11px;
+}
+
+body.theme-famicom #container, body.theme-famicom .modal-content {
+    background: #f5f5f5;
+    border: 1px solid #bbb;
+}
+
+body.theme-famicom h1, 
+body.theme-famicom h2, 
+body.theme-famicom h3 {
+    color: #c00;
+}
+
+body.theme-famicom .key {
+    background: #fff;
+    border: 1px solid #aaa;
+}
+
+body.theme-famicom .key.black {
+    background: #444;
+    border: 1px solid #222;
+}
+
+body.theme-famicom .key.active {
+    background: #c00;
+}
+
+body.theme-famicom .oscillator-control,
+body.theme-famicom .effect-param,
+body.theme-famicom #keyboard-controls > div,
+body.theme-famicom .preset-management,
+body.theme-famicom .note-history-container,
+body.theme-famicom .eq-container {
+    background: #eee;
+    border: 1px solid #bbb;
+}
+
+body.theme-famicom input[type="range"]::-webkit-slider-thumb {
+    background: #c00;
+    border: 1px solid #800;
+    border-radius: 3px;
+}
+
+body.theme-famicom button, body.theme-famicom .preset-btn {
+    background: #ddd;
+    color: #222;
+    border-radius: 0;
+    border: 1px solid #800;
+    box-shadow: 2px 2px 0px #888;
+}
+
+body.theme-famicom .effects-tab.active {
+    background: #f39c12;
+    color: #000;
+}
+
+/* 1-Bit (B&W) Theme */
+body.theme-one-bit-bw {
+  background: #000;
+  color: #fff;
+  font-family: 'VT323', monospace;
+}
+body.theme-one-bit-bw #container, body.theme-one-bit-bw .modal-content, body.theme-one-bit-bw .oscillator-group, body.theme-one-bit-bw .effect-content, body.theme-one-bit-bw .eq-container, body.theme-one-bit-bw .note-history-container { background: #000; border: 1px solid #fff; }
+body.theme-one-bit-bw h1, body.theme-one-bit-bw h2, body.theme-one-bit-bw h3, body.theme-one-bit-bw label { color: #fff; }
+body.theme-one-bit-bw .key.white { background: #fff; color: #000; border: 1px solid #fff; }
+body.theme-one-bit-bw .key.black { background: #000; color: #fff; border: 1px solid #fff; }
+body.theme-one-bit-bw .key.active { background: #000; color: #fff; }
+body.theme-one-bit-bw .key.black.active { background: #fff; color: #000; }
+body.theme-one-bit-bw .oscillator-control, body.theme-one-bit-bw .effect-param, body.theme-one-bit-bw #keyboard-controls > div, body.theme-one-bit-bw .preset-management { background: #000; border: 1px solid #fff; }
+body.theme-one-bit-bw input[type="range"] { -webkit-appearance: none; appearance: none; background: #000; border: 1px solid #fff; height: 10px; }
+body.theme-one-bit-bw input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; background: #fff; border: 1px solid #000; width: 10px; height: 20px; border-radius: 0; }
+body.theme-one-bit-bw button, body.theme-one-bit-bw .preset-btn { background: #000; color: #fff; border: 1px solid #fff; border-radius: 0; }
+body.theme-one-bit-bw select { background: #000; color: #fff; border: 1px solid #fff; border-radius: 0; }
+
+/* Skeuomorphic (Wood) Theme */
+body.theme-skeuomorphic-wood {
+    background: #333 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23333"/><path d="M0 0L100 100M20 0L100 80M40 0L100 60M60 0L100 40M80 0L100 20M0 20L80 100M0 40L60 100M0 60L40 100M0 80L20 100" stroke="%23383838" stroke-width="1"/></svg>');
+    color: #eee;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+body.theme-skeuomorphic-wood #container, body.theme-skeuomorphic-wood .modal-content { background: linear-gradient(to bottom, #505050, #303030); border-radius: 15px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), inset 0 2px 2px rgba(255, 255, 255, 0.1); }
+body.theme-skeuomorphic-wood h1, body.theme-skeuomorphic-wood h2, body.theme-skeuomorphic-wood h3 { color: #f39c12; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); }
+body.theme-skeuomorphic-wood .key.white { background: linear-gradient(145deg, #f5f5f5, #ddd); border: 1px solid #aaa; color: #333; box-shadow: 0 3px 5px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+body.theme-skeuomorphic-wood .key.black { background: linear-gradient(145deg, #222, #000); border: 1px solid #000; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6); }
+body.theme-skeuomorphic-wood .key.active { background: linear-gradient(145deg, #f7d87c, #f39c12); }
+body.theme-skeuomorphic-wood .oscillator-control, body.theme-skeuomorphic-wood .effect-param, body.theme-skeuomorphic-wood #keyboard-controls > div, body.theme-skeuomorphic-wood .preset-management, body.theme-skeuomorphic-wood .note-history-container, body.theme-skeuomorphic-wood .eq-container { background: linear-gradient(145deg, #444, #333); border: 1px solid #222; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+body.theme-skeuomorphic-wood input[type="range"]::-webkit-slider-thumb { background: radial-gradient(circle at 30% 30%, #f7d87c, #f39c12); border: 1px solid #c67c0e; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); }
+body.theme-skeuomorphic-wood button, body.theme-skeuomorphic-wood .preset-btn { background: linear-gradient(145deg, #505050, #303030); color: #eee; border: 1px solid #222; }
+
+body.theme-skeuomorphic-wood .effects-tab.active { background: #f39c12; color: #000; }
+
+/* Black Glass Theme */
+body.theme-black-glass {
+  background: #111;
+  color: #eee;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+body.theme-black-glass #container, body.theme-black-glass .modal-content, body.theme-black-glass .oscillator-group, body.theme-black-glass .effect-content, body.theme-black-glass .eq-container, body.theme-black-glass .note-history-container, body.theme-black-glass .preset-management, body.theme-black-glass #keyboard-controls > div, body.theme-black-glass .oscillator-control, body.theme-black-glass .effect-param { background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 0 15px rgba(0, 255, 0, 0.3); }
+body.theme-black-glass h1, body.theme-black-glass h2, body.theme-black-glass h3 { color: #0f0; text-shadow: 0 0 8px rgba(0, 255, 0, 0.7); }
+body.theme-black-glass label { color: #0f0; }
+body.theme-black-glass .key.white { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+body.theme-black-glass .key.black { background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); }
+body.theme-black-glass .key.active { background: rgba(0, 255, 0, 0.5); box-shadow: 0 0 10px rgba(0, 255, 0, 0.5); }
+body.theme-black-glass input[type="range"]::-webkit-slider-thumb { background: #0f0; box-shadow: 0 0 8px rgba(0, 255, 0, 0.7); }
+body.theme-black-glass button, body.theme-black-glass .preset-btn { background: rgba(0, 255, 0, 0.2); color: #0f0; border: 1px solid rgba(0, 255, 0, 0.5); }
+body.theme-black-glass select { background: rgba(30, 30, 30, 0.8); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
+
+body[class^="theme-"] #container,
+body[class*=" theme-"] #container,
+body[class^="theme-"] .modal-content,
+body[class*=" theme-"] .modal-content {
+    transition: background 0.5s, color 0.3s;
+}
+
+/* Theme selector styles */
+#theme-selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+#theme-selector button {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#theme-selector button:hover {
+    background-color: #f5f5f5;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+#theme-selector .active {
+    background-color: #66CCCC;
+    color: #fff;
+}
+
+/* Theme list */
+#theme-list {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 15px;
+    z-index: 9999;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+#theme-list button {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #fff;
+}
+
+#theme-list button:hover {
+    background-color: #f5f5f5;
+}
+
+#theme-list .active {
+    background-color: #66CCCC;
+    color: #fff;
+}
+
+body {
+    transition: all 0.5s;
+}
+
+body.theme-default {
+    transition: all 0.5s;
+}
+
+body.theme-neumorphic {
+    transition: all 0.5s;
+}
+
+body.theme-glossy {
+    transition: all 0.5s;
+}
+
+body.theme-glossy-web2 {
+    transition: all 0.5s;
+}
+
+body.theme-8bit {
+    transition: all 0.5s;
+}
+
+body.theme-1bit {
+    transition: all 0.5s;
+}
+
+body.theme-aero {
+    transition: all 0.5s;
+}
+
+body.theme-aqua {
+    transition: all 0.5s;
+}
+
+body.theme-vista {
+    transition: all 0.5s;
+}
+
+body.theme-win95 {
+    transition: all 0.5s;
+}
+
+body.theme-c64 {
+    transition: all 0.5s;
+}
+
+body.theme-dos {
+    transition: all 0.5s;
+}
+
+body.theme-dark {
+    transition: all 0.5s;
+}
+
+body.theme-malibu {
+    transition: all 0.5s;
+}
+
+body.theme-glassmorphism {
+    transition: all 0.5s;
+}
+
+body.theme-pico8 {
+    transition: all 0.5s;
+}
+
+body.theme-gameboy {
+    transition: all 0.5s;
+}
+
+body.theme-famicom {
+    transition: all 0.5s;
+}
+
+body.theme-one-bit-bw {
+    transition: all 0.5s;
+}
+
+body.theme-skeuomorphic-wood {
+    transition: all 0.5s;
+}
+
+body.theme-black-glass {
+    transition: all 0.5s;
+}
+
+#theme-list {
+    margin-left: auto;
+    margin-right: 0;
+}

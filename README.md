@@ -1,5 +1,7 @@
 # Lemon Synth
 
+![Editor screenshot](Uploads/IMG_0943.jpeg)
+
 Lemon Synth is a browser-based, polyphonic synthesizer by Raymond Curtis Dukes. It is built with vanilla JavaScript and the Web Audio API and runs without a build step.
 
 - **WebSim project:** v544
